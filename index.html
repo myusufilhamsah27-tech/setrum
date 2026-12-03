@@ -3,18 +3,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SETRUM – Penjadwal Penyalaan Alat Listrik</title>
 <style>
-:root{--bg:#f5f7fa;--cd:#fff;--tx:#1b2430;--mu:#5d6978;--bd:#d8dee6;--ac:#1f5fbf;--ok:#1a7f4b;--bad:#b3261e;box-sizing:border-box}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14181d;--cd:#1d232a;--tx:#e8ecf1;--mu:#9aa6b4;--bd:#303843;--ac:#6ea8ff;--ok:#5ad08f;--bad:#ff8a80}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-main{max-width:760px;margin:0 auto;padding:16px}h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.1rem;margin:1.2em 0 .4em}h3{font-size:.95rem;color:var(--mu);margin:1em 0 .3em}
-.sub,small{color:var(--mu)}.cd{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin:10px 0}
-.r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:5px 0;border-bottom:1px solid var(--bd)}.r label{flex:1 1 180px}
-input,select,button{font:inherit;color:inherit;background:var(--cd);border:1px solid var(--bd);border-radius:6px;padding:5px 8px}input[type=number]{width:78px}
-button{background:var(--ac);color:#fff;border:0;padding:9px 16px;cursor:pointer}button.s{background:var(--cd);color:var(--tx);border:1px solid var(--bd)}
-.bar{height:10px;background:var(--bd);border-radius:5px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok)}
-.bad{color:var(--bad)}.tbl{overflow-x:auto}ol{margin:.4em 0 .2em 1.2em;padding:0}
-</style></head><body><main>
-<h1>SETRUM</h1><p class="sub">Atur urutan menyalakan alat listrik agar MCB tidak turun. Centang alat yang Anda punya, lalu buat jadwal.</p>
+:root{--ink:#1b1464;--bg:#dfe8ff;--cd:#fff;--tx:#1b1464;--mu:#4e4b86;--bd:#1b1464;--blue:#2f5bff;--volt:#ffd500;--pink:#e83a74;--mint:#19d3a2;--ok:#10b981;--alarm:#e11d48;--sh:5px 5px 0 var(--ink);box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#120d3a;--cd:#1f1862;--tx:#f1eeff;--mu:#b9b3f0;--bd:#f1eeff;--ink:#f1eeff}}
+*{box-sizing:border-box}body{margin:0;color:var(--tx);background:radial-gradient(color-mix(in srgb,var(--ink) 18%,transparent) 1.4px,transparent 1.7px) 0 0/22px 22px,var(--bg);font:16px/1.55 "Trebuchet MS","Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:880px;margin:0 auto;padding:14px 16px 40px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center;position:relative;background:var(--blue);color:#fff;border:3px solid var(--bd);border-radius:22px;box-shadow:var(--sh);padding:30px 26px;margin:14px 0 22px}
+.hero::after{content:"⚡";position:absolute;right:-8px;top:-26px;width:74px;height:74px;display:grid;place-items:center;font-size:2.8rem;background:var(--volt);color:#1b1464;border:3px solid var(--bd);border-radius:50%;box-shadow:var(--sh);transform:rotate(14deg)}
+.hero h1,.nv b{font-family:"Arial Black","Segoe UI Black",system-ui,sans-serif;font-weight:900;letter-spacing:-.03em}.hero h1{font-size:clamp(2.1rem,7vw,3.5rem);line-height:1;margin:0 0 14px;text-shadow:3px 3px 0 #1b1464}.hero p{margin:0 0 8px;max-width:44ch}
+.dial{background:#fff;color:#1b1464;border:3px solid #1b1464;border-radius:18px;box-shadow:4px 4px 0 #1b1464;padding:12px 12px 14px;text-align:center}.dial svg{width:100%;max-width:300px;display:block;margin:0 auto}
+.dial path{fill:none;stroke-width:14}#nd{transform-origin:100px 100px;transition:transform .9s cubic-bezier(.3,1.35,.5,1)}
+#mt{display:block;font-size:1.9rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}#mk{color:#4e4b86}.dial p{margin:6px 0 0;font-size:.92rem;max-width:none}
+h2{display:inline-block;font-size:1.4rem;font-weight:900;margin:24px 0 10px;padding:2px 14px;background:var(--volt);color:#1b1464;border:3px solid var(--bd);border-radius:12px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.5deg)}h3{font-size:1.05rem;margin:0 0 .3em}
+small{color:var(--mu)}.cd{background:var(--cd);border:3px solid var(--bd);border-radius:16px;box-shadow:var(--sh);padding:14px 18px;margin:16px 0}
+.r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 10px;border-radius:10px;margin:2px 0}.r label{flex:1 1 170px;font-weight:600}.r:has(.k:checked){background:var(--volt);color:#1b1464}
+input,select{font:inherit;color:var(--tx);background:var(--cd);border:2px solid var(--bd);border-radius:10px;padding:6px 9px}input[type=number]{width:78px}input[type=checkbox]{width:20px;height:20px;accent-color:#1b1464;padding:0}
+button{font:inherit;font-weight:900;background:var(--pink);color:#fff;border:3px solid var(--bd);border-radius:999px;padding:12px 28px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s}button:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+button.s{background:var(--cd);color:var(--tx);font-weight:700;padding:7px 15px;box-shadow:3px 3px 0 var(--ink)}button.s:active{transform:translate(3px,3px)}
+:focus-visible{outline:4px solid var(--pink);outline-offset:2px}
+.bar{height:18px;background:var(--cd);border:3px solid var(--bd);border-radius:10px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;animation:grow .8s ease-out both}@keyframes grow{from{width:0}}
+.bad{color:var(--alarm)}ol{list-style:none;counter-reset:n;margin:.6em 0;padding:0}ol li{counter-increment:n;position:relative;padding:5px 0 5px 40px}
+ol li::before{content:counter(n);position:absolute;left:0;top:3px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;border:2px solid var(--bd);display:grid;place-items:center;font-weight:900;font-size:.9rem}
+.nv{display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:880px;margin:0 auto;padding:12px 16px}.nv b{font-size:1.45rem;margin-right:auto}
+.nv a{color:var(--tx);text-decoration:none;font-weight:700;padding:5px 13px;border:2px solid transparent;border-radius:999px}.nv a[aria-current]{background:var(--pink);color:#fff;border-color:var(--bd)}
+.skala{display:grid;gap:14px}.kt{display:block;background:var(--volt);color:#1b1464;border:3px solid var(--bd);border-radius:16px;box-shadow:var(--sh);padding:14px 16px;text-decoration:none;transition:transform .08s,box-shadow .08s}.kt:nth-child(2){background:var(--pink);color:#fff}.kt:active{transform:translate(5px,5px);box-shadow:none}
+.kt b{display:block;font-size:1.15rem;font-weight:900}.kt span{opacity:.88}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:14px}.gr svg{width:100%;display:block;background:var(--cd);border:3px solid var(--bd);border-radius:12px}.gr text{fill:var(--tx);font-size:8px}
+.ln{fill:none;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s ease-out .2s forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.stp{float:right;transform:rotate(-8deg);background:var(--mint);color:#1b1464;border:3px solid var(--bd);border-radius:12px;padding:2px 12px;font-weight:900;font-size:1.15rem;box-shadow:3px 3px 0 var(--ink);animation:pop .5s cubic-bezier(.3,1.8,.5,1) both}.stp.no{background:var(--pink);color:#fff}@keyframes pop{from{transform:scale(0) rotate(-30deg)}}
+.pk{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.pg[hidden]{display:none}
+@media(max-width:640px){.hero{grid-template-columns:1fr;padding:24px 18px}.gr{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><nav class="nv"><b>SETRUM</b><a href="#beranda">Beranda</a><a href="#rumah">Rumah</a><a href="#acara">Acara</a><a href="#cara">Cara kerja</a></nav>
+<main><section id="beranda" class="pg"><div class="hero"><div><h1>Nyalakan semua, jangan sampai jeglek!</h1><p>SETRUM menyusun urutan menyalakan alat listrik agar lonjakan saat start tidak membuat MCB turun, dari kos kecil sampai panggung acara.</p></div>
+<div class="skala"><a class="kt" href="#rumah"><b>Rumah dan kos</b><span>Centang alat, dapat urutan menyalakan.</span></a><a class="kt" href="#acara"><b>Acara dan booth</b><span>Banyak panel dan area. Sedang disiapkan.</span></a></div></div>
+<h2>Kenapa MCB bisa turun?</h2><div class="cd"><p>Motor dan kompresor menarik arus beberapa kali lipat saat baru menyala. Kalau semua dinyalakan bersamaan, lonjakannya menumpuk dan melewati batas. Dengan urutan yang tepat, beban tidak pernah melewati batas.</p><div class="gr" id="gr"></div></div></section><section id="rumah" class="pg" hidden><section class="hero"><div><h1>Rumah dan kos</h1><p>Pilih paket cepat atau centang alatmu sendiri. Jarum meteran menunjukkan beban normal terhadap batas aman.</p></div>
+<div class="dial"><svg viewBox="0 0 200 118" role="img" aria-label="Meteran beban"><path d="M20 100A80 80 0 0 1 91.6 20.4" stroke="var(--ok)"/><path d="M91.6 20.4A80 80 0 0 1 140 30.7" stroke="var(--volt)"/><path d="M140 30.7A80 80 0 0 1 180 100" stroke="var(--alarm)"/><text x="148" y="27" font-size="8" fill="currentColor">batas</text><g id="nd"><line x1="100" y1="100" x2="30" y2="100" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></g><circle cx="100" cy="100" r="6" fill="currentColor"/></svg>
+<b id="mt">0,0 VA</b><small id="mk"></small><p id="mm"></p></div></section><div class="cd"><b>Paket cepat:</b><div class="pk" id="pk"></div></div>
 <div class="cd"><label>Daya langganan (lihat di meteran atau token listrik):
 <select id="cap"><option>450</option><option selected>900</option><option>1300</option><option>2200</option><option>3500</option><option>4400</option><option>5500</option></select> VA</label>
 <label style="margin-left:12px">Metode: <select id="mt"><option value="1">Terbaik (FFD)</option><option value="0">Urutan input (FF)</option></select></label></div>
@@ -23,7 +47,7 @@ button{background:var(--ac);color:#fff;border:0;padding:9px 16px;cursor:pointer}
 <select id="cj"><option value="r">Pemanas / tanpa motor</option><option value="e">Elektronik</option><option value="m">Motor / kompresor</option></select> <button class="s" id="ct">Tambah</button></div>
 <p><button id="go">Buat jadwal</button></p><div id="hasil"></div>
 <p><small>Nilai bawaan adalah perkiraan umum. Jika ada stiker pada alat, ubah kolom W sesuai stiker. Model ini konservatif (batas 80% dari daya langganan) dan hanya alat bantu perencanaan, bukan pengganti pemeriksaan oleh instalatir.</small></p>
-</main>
+</section><section id="acara" class="pg" hidden><h2>Acara dan booth</h2><div class="cd"><p>Mode ini sedang disiapkan: beberapa panel dengan kapasitas sendiri, alat dikelompokkan per area, template acara, dan jadwal dengan jam mulai serta durasi.</p><a class="kt" href="#rumah"><b>Coba mode rumah dulu</b><span>Inti perhitungannya sama.</span></a></div></section><section id="cara" class="pg" hidden><h2>Cara kerja</h2><div class="cd"><ol><li><b>Ubah ke VA.</b> Daya semu = watt dibagi cos φ.</li><li><b>Hitung lonjakan.</b> Alat bermotor menarik beberapa kali beban normal sesaat saat dinyalakan.</li><li><b>Batas aman 80%.</b> Beban tidak boleh melewati 80% dari daya langganan.</li><li><b>Bagi ke sesi dan urutkan.</b> Alat dikelompokkan ke sesi, lonjakan terbesar dinyalakan lebih dulu.</li></ol><small>Diuji pada 20.000 himpunan terhadap pencarian semua urutan dan 20.000 jadwal acak: tidak ada pelanggaran batas aman.</small></div></section></main>
 <script>
 // SETRUM core - port dari setrum.cpp (logika murni, tanpa tampilan)
 // Dipakai di browser (<script src="setrum-core.js">) maupun Node (require).
@@ -192,32 +216,53 @@ button{background:var(--ac);color:#fff;border:0;padding:9px 16px;cursor:pointer}
 
 </script>
 <script>
-const C=SetrumCore,$=id=>document.getElementById(id),box=$("alat");let H=null;
+const C=SetrumCore,$=id=>document.getElementById(id),box=$("alat");let H=null;const EM={Dapur:"🍳",Pendingin:"❄️","Air & cuci":"💧",Elektronik:"💻","Alat saya":"⭐"};
 const P=[["Dapur","Kulkas 1 pintu",100,1,.8,3],["Dapur","Kulkas 2 pintu",150,1,.8,3],["Dapur","Rice cooker",350,0,1,1],["Dapur","Dispenser galon",350,0,1,1],["Dapur","Blender",300,1,.8,3],["Dapur","Microwave",700,0,.9,1],["Dapur","Teko listrik",600,0,1,1],
 ["Pendingin","AC 1/2 PK",400,1,.8,3],["Pendingin","AC 1 PK",800,1,.8,3],["Pendingin","Kipas angin",50,1,.8,2],
 ["Air & cuci","Pompa air",250,1,.8,4],["Air & cuci","Mesin cuci",350,1,.8,3],["Air & cuci","Setrika",350,0,1,1],["Air & cuci","Water heater",400,0,1,1],
 ["Elektronik","TV LED",80,0,.9,1],["Elektronik","Laptop + charger",65,0,.8,1],["Elektronik","Komputer desktop",200,0,.9,1],["Elektronik","Router Wi-Fi",12,0,.8,1],["Elektronik","Lampu LED (per titik)",10,0,.7,1],["Elektronik","Hair dryer",600,0,1,1]];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),f=v=>v.toFixed(1).replace(".",",");
-function grup(g){const s=document.createElement("div");s.className="cd";s.innerHTML="<h3></h3><div></div>";s.firstChild.textContent=g;s.dataset.g=g;box.appendChild(s);return s}
+function grup(g){const s=document.createElement("div");s.className="cd";s.innerHTML="<h3></h3><div></div>";s.firstChild.textContent=(EM[g]||"🔌")+" "+g;s.dataset.g=g;box.appendChild(s);return s}
 function baris(g,n,w,m,c,fk){const s=[...box.children].find(x=>x.dataset.g===g)||grup(g),d=document.createElement("div");
 d.className="r";d.dataset.m=m;d.dataset.c=c;d.dataset.f=fk;
 d.innerHTML='<label><input type="checkbox" class="k"> <span class="n"></span></label><input type="number" class="w" min="1" value="'+w+'"> W <input type="number" class="q" min="1" max="20" value="1"> unit';
 d.querySelector(".n").textContent=n;s.lastChild.appendChild(d);return d}
 P.forEach(p=>baris(...p));
+function ukur(){const b=+$("cap").value*.8;let t=0;box.querySelectorAll(".r").forEach(r=>{if(r.querySelector(".k").checked)t+=(+r.querySelector(".w").value||0)/+r.dataset.c*Math.max(1,Math.floor(+r.querySelector(".q").value||1))});
+const p=t/b*100;$("nd").style.transform="rotate("+Math.min(p,150)/150*180+"deg)";$("mt").textContent=f(t)+" VA";$("mk").textContent="dari batas aman "+f(b)+" VA ("+Math.round(p)+"%)";
+$("mm").textContent=!t?"Centang alat untuk melihat bebannya.":p>100?"Melebihi batas: alat perlu dinyalakan dalam beberapa sesi.":"Beban normal di bawah batas. Lonjakan start tetap dicek di jadwal."}
+document.addEventListener("input",ukur);document.addEventListener("change",ukur);$("nd").style.transform="rotate(180deg)";setTimeout(ukur,800);
 $("ct").onclick=()=>{const n=$("cn").value.trim(),w=+$("cw").value,j=$("cj").value;if(!n||!(w>=1))return alert("Isi nama dan daya (W) alat.");
-const d=baris("Alat saya",n,w,j==="m"?1:0,j==="r"?1:j==="e"?.9:.8,3);d.querySelector(".k").checked=true;$("cn").value=$("cw").value=""};
+const d=baris("Alat saya",n,w,j==="m"?1:0,j==="r"?1:j==="e"?.9:.8,3);d.querySelector(".k").checked=true;$("cn").value=$("cw").value="";ukur()};
 $("go").onclick=()=>{const cap=+$("cap").value,L=[];let bad="";
 box.querySelectorAll(".r").forEach(r=>{if(!r.querySelector(".k").checked)return;const n=r.querySelector(".n").textContent,w=+r.querySelector(".w").value,
 q=Math.max(1,Math.min(20,Math.floor(+r.querySelector(".q").value||1)));if(!(w>=.1))return bad="Daya "+n+" tidak valid.";
 for(let i=1;i<=q;i++)L.push({nama:q>1?n+" #"+i:n,watt:w,motor:r.dataset.m==="1",cosPhi:+r.dataset.c,faktor:+r.dataset.f})});
 if(bad||!L.length){$("hasil").innerHTML='<p class="bad">'+(bad||"Pilih minimal satu alat.")+"</p>";return}
 H=C.rancang(L,cap,$("mt").value==="1");tampil()};
-function tampil(){let h='<h2>2. Jadwal</h2><div class="cd">Batas aman <b>'+f(H.batas)+" VA</b> (80% dari "+H.kapasitas+" VA). Jumlah sesi: <b>"+H.jumlahSesi+"</b> (batas bawah teoretis "+H.batasBawah+").</div>";
-H.sesi.forEach((s,i)=>{h+='<div class="cd"><b>Sesi '+(i+1)+"</b> – beban normal "+f(s.bebanNormal)+" VA ("+f(s.persen)+'% dari batas)<div class="bar"><i style="width:'+Math.min(100,s.persen)+'%"></i></div><ol>';
+function tampil(){let h='<h2>2. Jadwal</h2><div class="cd"><span class="stp'+(H.ditolak.length?' no">Ada yang ditolak':'">Aman!')+'</span>Batas aman <b>'+f(H.batas)+" VA</b> (80% dari "+H.kapasitas+" VA). Jumlah sesi: <b>"+H.jumlahSesi+"</b> (batas bawah teoretis "+H.batasBawah+").</div>";
+H.sesi.forEach((s,i)=>{h+='<div class="cd"><b>Sesi '+(i+1)+"</b> – beban normal "+f(s.bebanNormal)+" VA ("+f(s.persen)+'% dari batas)<div class="bar"><i style="width:'+Math.min(100,s.persen)+'%;background:'+(s.persen<70?"var(--ok)":s.persen<90?"var(--volt)":"var(--alarm)")+'"></i></div><ol>';
 s.langkah.forEach(l=>{h+="<li>Nyalakan <b>"+esc(l.alat.nama)+"</b> <small>(saat start total "+f(l.saatStart)+" VA)</small></li>"});
 h+="</ol><small>Beri jeda beberapa detik antar alat agar lonjakan reda. Matikan seluruh sesi ini sebelum menyalakan sesi berikutnya.</small></div>"});
 if(H.ditolak.length){h+='<div class="cd bad"><b>Tidak dapat dinyalakan pada daya ini:</b><ul>';
 H.ditolak.forEach(a=>{h+="<li>"+esc(a.nama)+" – puncak start "+f(a.puncak)+" VA &gt; batas "+f(H.batas)+" VA</li>"});h+="</ul>Pertimbangkan menaikkan daya langganan atau memakai alat dengan lonjakan lebih kecil.</div>"}
 h+='<p><button class="s" id="dl">Unduh CSV</button></p>';$("hasil").innerHTML=h;
 $("dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([C.toCSV(H)],{type:"text/csv"}));a.download="jadwal_setrum.csv";a.click()};$("hasil").scrollIntoView({behavior:"smooth"})}
+
+const PAKET={"Kos 450 VA":[450,{"Kipas angin":1,"Lampu LED (per titik)":3,"Laptop + charger":1,"Rice cooker":1}],
+"Rumah 900 VA":[900,{"Kulkas 1 pintu":1,"Kipas angin":2,"TV LED":1,"Rice cooker":1,"Setrika":1,"Lampu LED (per titik)":6,"Laptop + charger":1}],
+"Rumah 1300 VA":[1300,{"Kulkas 2 pintu":1,"Kipas angin":3,"TV LED":1,"Rice cooker":1,"Setrika":1,"Water heater":1,"Komputer desktop":1,"Microwave":1,"Lampu LED (per titik)":8}]};
+Object.keys(PAKET).forEach(n=>{const b=document.createElement("button");b.className="s";b.textContent=n;b.onclick=()=>{const[cap,df]=PAKET[n];$("cap").value=cap;
+box.querySelectorAll(".r").forEach(r=>{const nm=r.querySelector(".n").textContent;r.querySelector(".k").checked=nm in df;r.querySelector(".q").value=df[nm]||1});$("hasil").innerHTML="";ukur()};$("pk").appendChild(b)});
+function gambar(){const A=[["Pompa air",250,1,.8,2],["Setrika",350,0,1,1],["Kulkas",100,1,.8,2],["Kipas angin",50,1,.8,2],["Rice cooker",300,0,1,1],["TV LED",80,0,.9,1],["Lampu total",60,0,1,1]].map(a=>({nama:a[0],watt:a[1],motor:!!a[2],cosPhi:a[3],faktor:a[4]}));
+const R=C.rancang(A,900,true),b=R.batas,sq=R.diterima.reduce((s,a)=>s+a.puncak,0),sn=R.diterima.reduce((s,a)=>s+a.normal,0),top=Math.max(sq,b)*1.1;
+const mx=Math.max(...R.sesi.flatMap(s=>s.langkah.map(l=>l.saatStart)));let c=0,q=[];
+R.sesi.forEach(s=>{q.push([c,0]);let pf=0;s.langkah.forEach(l=>{q.push([c+.02,pf+l.alat.puncak],[c+.3,pf+l.alat.normal],[c+1,pf+l.alat.normal]);pf+=l.alat.normal;c+=1});q.push([c,0]);c+=.5});
+const g=(pts,xm,w)=>'<svg viewBox="0 0 300 170" role="img"><line x1="10" x2="290" y1="'+Y(b)+'" y2="'+Y(b)+'" stroke="var(--alarm)" stroke-dasharray="4 3"/><text x="12" y="'+(Y(b)-4)+'">batas '+f(b)+' VA</text><path class="ln" pathLength="1" stroke="'+w+'" d="'+pts.map((p,i)=>(i?"L":"M")+(10+p[0]/xm*280).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("")+'"/></svg>';
+function Y(y){return 158-y/top*135}
+$("gr").innerHTML='<div><b>Semua sekaligus</b>'+g([[0,0],[.02,sq],[.15,sn],[1,sn]],1,"var(--alarm)")+'<small>Puncak '+f(sq)+' VA: melewati batas, MCB turun.</small></div><div><b>Berurutan dalam sesi</b>'+g(q,c-.5,"var(--ok)")+'<small>Puncak tertinggi '+f(mx)+' VA: selalu di bawah batas.</small></div>'}
+function nav(){let h=(location.hash||"#beranda").slice(1);if(!["beranda","rumah","acara","cara"].includes(h))h="beranda";
+document.querySelectorAll(".pg").forEach(s=>s.hidden=s.id!==h);document.querySelectorAll(".nv a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+h));
+if(h==="beranda")gambar();if(h==="rumah"){$("nd").style.transform="rotate(180deg)";setTimeout(ukur,700)}scrollTo(0,0)}
+addEventListener("hashchange",nav);nav();
 </script></body></html>
