@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SETRUM – Penjadwal Penyalaan Alat Listrik</title>
+<style>
+:root{--bg:#f5f7fa;--cd:#fff;--tx:#1b2430;--mu:#5d6978;--bd:#d8dee6;--ac:#1f5fbf;--ok:#1a7f4b;--bad:#b3261e;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14181d;--cd:#1d232a;--tx:#e8ecf1;--mu:#9aa6b4;--bd:#303843;--ac:#6ea8ff;--ok:#5ad08f;--bad:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:760px;margin:0 auto;padding:16px}h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.1rem;margin:1.2em 0 .4em}h3{font-size:.95rem;color:var(--mu);margin:1em 0 .3em}
+.sub,small{color:var(--mu)}.cd{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin:10px 0}
+.r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:5px 0;border-bottom:1px solid var(--bd)}.r label{flex:1 1 180px}
+input,select,button{font:inherit;color:inherit;background:var(--cd);border:1px solid var(--bd);border-radius:6px;padding:5px 8px}input[type=number]{width:78px}
+button{background:var(--ac);color:#fff;border:0;padding:9px 16px;cursor:pointer}button.s{background:var(--cd);color:var(--tx);border:1px solid var(--bd)}
+.bar{height:10px;background:var(--bd);border-radius:5px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok)}
+.bad{color:var(--bad)}.tbl{overflow-x:auto}ol{margin:.4em 0 .2em 1.2em;padding:0}
+</style></head><body><main>
+<h1>SETRUM</h1><p class="sub">Atur urutan menyalakan alat listrik agar MCB tidak turun. Centang alat yang Anda punya, lalu buat jadwal.</p>
+<div class="cd"><label>Daya langganan (lihat di meteran atau token listrik):
+<select id="cap"><option>450</option><option selected>900</option><option>1300</option><option>2200</option><option>3500</option><option>4400</option><option>5500</option></select> VA</label>
+<label style="margin-left:12px">Metode: <select id="mt"><option value="1">Terbaik (FFD)</option><option value="0">Urutan input (FF)</option></select></label></div>
+<h2>1. Pilih alat</h2><div id="alat"></div>
+<div class="cd"><b>Alat lain:</b> <input id="cn" placeholder="Nama alat"> <input id="cw" type="number" min="1" placeholder="Watt">
+<select id="cj"><option value="r">Pemanas / tanpa motor</option><option value="e">Elektronik</option><option value="m">Motor / kompresor</option></select> <button class="s" id="ct">Tambah</button></div>
+<p><button id="go">Buat jadwal</button></p><div id="hasil"></div>
+<p><small>Nilai bawaan adalah perkiraan umum. Jika ada stiker pada alat, ubah kolom W sesuai stiker. Model ini konservatif (batas 80% dari daya langganan) dan hanya alat bantu perencanaan, bukan pengganti pemeriksaan oleh instalatir.</small></p>
+</main>
+<script>
+// SETRUM core - port dari setrum.cpp (logika murni, tanpa tampilan)
+// Dipakai di browser (<script src="setrum-core.js">) maupun Node (require).
+(function (root) {
+  "use strict";
+
+  const MARGIN_AMAN = 0.8; // batas pemakaian = 80% dari kapasitas (VA)
+  const EPS = 1e-9;
+
+  // Membuat objek alat dan menghitung daya semu.
+  // in: { nama, watt, motor (bool), cosPhi (opsional), faktor (opsional) }
+  function buatAlat(in_) {
+    const motor = !!in_.motor;
+    const cosPhi = in_.cosPhi != null ? Number(in_.cosPhi) : motor ? 0.8 : 1.0;
+    const faktor = motor ? (in_.faktor != null ? Number(in_.faktor) : 2.0) : 1.0;
+    const watt = Number(in_.watt);
+    const normal = watt / cosPhi;
+    return {
+      nama: String(in_.nama),
+      watt: watt,
+      cosPhi: cosPhi,
+      motor: motor,
+      faktor: faktor,
+      normal: normal, // VA saat berjalan normal
+      puncak: normal * faktor, // VA sesaat saat dihidupkan
+    };
+  }
+
+  // Validasi masukan (rentang sama dengan program C++). Mengembalikan daftar pesan galat.
+  function validasiAlat(in_) {
+    const galat = [];
+    const nama = String(in_.nama == null ? "" : in_.nama).trim();
+    if (!nama) galat.push("Nama alat tidak boleh kosong.");
+    const watt = Number(in_.watt);
+    if (!(watt >= 0.1 && watt <= 100000)) galat.push("Daya harus 0,1 s.d. 100000 W.");
+    if (in_.cosPhi != null && in_.cosPhi !== "") {
+      const c = Number(in_.cosPhi);
+      if (!(c >= 0.1 && c <= 1.0)) galat.push("cos phi harus 0,1 s.d. 1,0.");
+    }
+    if (in_.motor && in_.faktor != null && in_.faktor !== "") {
+      const f = Number(in_.faktor);
+      if (!(f >= 1.0 && f <= 8.0)) galat.push("Faktor lonjakan harus 1 s.d. 8.");
+    }
+    return galat;
+  }
+
+  function validasiKapasitas(kapasitas) {
+    const k = Number(kapasitas);
+    return k >= 100 && k <= 100000 ? [] : ["Kapasitas harus 100 s.d. 100000 VA."];
+  }
+
+  // Urut nyala terbaik: lonjakan (puncak - normal) terbesar lebih dulu (stabil).
+  function urutkanNyala(sesi) {
+    return sesi.slice().sort((a, b) => b.puncak - b.normal - (a.puncak - a.normal));
+  }
+
+  // Satu sesi layak jika, dinyalakan berurutan, beban normal yang sudah menyala
+  // + puncak alat yang sedang dinyalakan <= batas.
+  function sesiLayak(sesi, batas) {
+    const urut = urutkanNyala(sesi);
+    let berjalan = 0;
+    for (const a of urut) {
+      if (berjalan + a.puncak > batas + EPS) return { layak: false, urutan: null };
+      berjalan += a.normal;
+    }
+    return { layak: true, urutan: urut };
+  }
+
+  // Bin packing: First-Fit (urutan input) atau First-Fit Decreasing (terbesarDulu).
+  function kelompokkan(daftar, batas, terbesarDulu) {
+    let d = daftar.slice();
+    if (terbesarDulu) d.sort((a, b) => b.puncak - a.puncak); // sort stabil (ES2019)
+    const semua = [];
+    for (const a of d) {
+      let masuk = false;
+      for (let i = 0; i < semua.length; i++) {
+        const coba = semua[i].concat([a]);
+        if (sesiLayak(coba, batas).layak) {
+          semua[i] = coba;
+          masuk = true;
+          break;
+        }
+      }
+      if (!masuk) semua.push([a]);
+    }
+    return semua;
+  }
+
+  // Alur lengkap: terima/tolak -> kelompokkan -> susun jadwal.
+  function rancang(daftarMentah, kapasitas, terbesarDulu) {
+    const batas = kapasitas * MARGIN_AMAN;
+    const diterima = [];
+    const ditolak = [];
+    for (const m of daftarMentah) {
+      const a = m.normal !== undefined ? m : buatAlat(m);
+      (a.puncak > batas + EPS ? ditolak : diterima).push(a);
+    }
+    const sesiMentah = diterima.length ? kelompokkan(diterima, batas, terbesarDulu) : [];
+    let totalNormal = 0;
+    for (const a of diterima) totalNormal += a.normal;
+    const batasBawah = diterima.length ? Math.ceil(totalNormal / batas - EPS) : 0;
+
+    const sesi = sesiMentah.map((s) => {
+      const urut = sesiLayak(s, batas).urutan;
+      let berjalan = 0;
+      const langkah = urut.map((a) => {
+        const saatStart = berjalan + a.puncak;
+        berjalan += a.normal;
+        return { alat: a, saatStart: saatStart };
+      });
+      return { langkah: langkah, bebanNormal: berjalan, persen: (berjalan / batas) * 100 };
+    });
+
+    return {
+      kapasitas: kapasitas,
+      batas: batas,
+      diterima: diterima,
+      ditolak: ditolak,
+      sesi: sesi,
+      jumlahSesi: sesi.length,
+      batasBawah: batasBawah,
+      metode: terbesarDulu ? "First-Fit Decreasing" : "First-Fit (urutan input)",
+    };
+  }
+
+  // ---- Ekspor CSV (10 kolom, format sama dengan setrum.cpp) ----
+  function csvSel(s) {
+    return /[,"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function toCSV(hasil) {
+    const f1 = (v) => v.toFixed(1);
+    const f2 = (v) => v.toFixed(2);
+    const baris = [
+      "Sesi,Urutan Start,Nama Alat,Daya (Watt),Cos Phi,Faktor Lonjakan,Beban Normal (VA)," +
+        "Puncak Start (VA),Beban Total Saat Start (VA),Batas Aman (VA)",
+    ];
+    hasil.sesi.forEach((s, i) => {
+      s.langkah.forEach((l, j) => {
+        const a = l.alat;
+        baris.push(
+          [
+            "Sesi " + (i + 1), j + 1, csvSel(a.nama), f2(a.watt), f2(a.cosPhi), f2(a.faktor),
+            f1(a.normal), f1(a.puncak), f1(l.saatStart), f1(hasil.batas),
+          ].join(",")
+        );
+      });
+    });
+    hasil.ditolak.forEach((a) => {
+      baris.push(
+        [
+          "DITOLAK", "-", csvSel(a.nama), f2(a.watt), f2(a.cosPhi), f2(a.faktor),
+          f1(a.normal), f1(a.puncak), "-", f1(hasil.batas),
+        ].join(",")
+      );
+    });
+    return baris.join("\n") + "\n";
+  }
+
+  const api = {
+    MARGIN_AMAN, EPS, buatAlat, validasiAlat, validasiKapasitas,
+    urutkanNyala, sesiLayak, kelompokkan, rancang, toCSV,
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.SetrumCore = api;
+})(typeof self !== "undefined" ? self : this);
+
+</script>
+<script>
+const C=SetrumCore,$=id=>document.getElementById(id),box=$("alat");let H=null;
+const P=[["Dapur","Kulkas 1 pintu",100,1,.8,3],["Dapur","Kulkas 2 pintu",150,1,.8,3],["Dapur","Rice cooker",350,0,1,1],["Dapur","Dispenser galon",350,0,1,1],["Dapur","Blender",300,1,.8,3],["Dapur","Microwave",700,0,.9,1],["Dapur","Teko listrik",600,0,1,1],
+["Pendingin","AC 1/2 PK",400,1,.8,3],["Pendingin","AC 1 PK",800,1,.8,3],["Pendingin","Kipas angin",50,1,.8,2],
+["Air & cuci","Pompa air",250,1,.8,4],["Air & cuci","Mesin cuci",350,1,.8,3],["Air & cuci","Setrika",350,0,1,1],["Air & cuci","Water heater",400,0,1,1],
+["Elektronik","TV LED",80,0,.9,1],["Elektronik","Laptop + charger",65,0,.8,1],["Elektronik","Komputer desktop",200,0,.9,1],["Elektronik","Router Wi-Fi",12,0,.8,1],["Elektronik","Lampu LED (per titik)",10,0,.7,1],["Elektronik","Hair dryer",600,0,1,1]];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),f=v=>v.toFixed(1).replace(".",",");
+function grup(g){const s=document.createElement("div");s.className="cd";s.innerHTML="<h3></h3><div></div>";s.firstChild.textContent=g;s.dataset.g=g;box.appendChild(s);return s}
+function baris(g,n,w,m,c,fk){const s=[...box.children].find(x=>x.dataset.g===g)||grup(g),d=document.createElement("div");
+d.className="r";d.dataset.m=m;d.dataset.c=c;d.dataset.f=fk;
+d.innerHTML='<label><input type="checkbox" class="k"> <span class="n"></span></label><input type="number" class="w" min="1" value="'+w+'"> W <input type="number" class="q" min="1" max="20" value="1"> unit';
+d.querySelector(".n").textContent=n;s.lastChild.appendChild(d);return d}
+P.forEach(p=>baris(...p));
+$("ct").onclick=()=>{const n=$("cn").value.trim(),w=+$("cw").value,j=$("cj").value;if(!n||!(w>=1))return alert("Isi nama dan daya (W) alat.");
+const d=baris("Alat saya",n,w,j==="m"?1:0,j==="r"?1:j==="e"?.9:.8,3);d.querySelector(".k").checked=true;$("cn").value=$("cw").value=""};
+$("go").onclick=()=>{const cap=+$("cap").value,L=[];let bad="";
+box.querySelectorAll(".r").forEach(r=>{if(!r.querySelector(".k").checked)return;const n=r.querySelector(".n").textContent,w=+r.querySelector(".w").value,
+q=Math.max(1,Math.min(20,Math.floor(+r.querySelector(".q").value||1)));if(!(w>=.1))return bad="Daya "+n+" tidak valid.";
+for(let i=1;i<=q;i++)L.push({nama:q>1?n+" #"+i:n,watt:w,motor:r.dataset.m==="1",cosPhi:+r.dataset.c,faktor:+r.dataset.f})});
+if(bad||!L.length){$("hasil").innerHTML='<p class="bad">'+(bad||"Pilih minimal satu alat.")+"</p>";return}
+H=C.rancang(L,cap,$("mt").value==="1");tampil()};
+function tampil(){let h='<h2>2. Jadwal</h2><div class="cd">Batas aman <b>'+f(H.batas)+" VA</b> (80% dari "+H.kapasitas+" VA). Jumlah sesi: <b>"+H.jumlahSesi+"</b> (batas bawah teoretis "+H.batasBawah+").</div>";
+H.sesi.forEach((s,i)=>{h+='<div class="cd"><b>Sesi '+(i+1)+"</b> – beban normal "+f(s.bebanNormal)+" VA ("+f(s.persen)+'% dari batas)<div class="bar"><i style="width:'+Math.min(100,s.persen)+'%"></i></div><ol>';
+s.langkah.forEach(l=>{h+="<li>Nyalakan <b>"+esc(l.alat.nama)+"</b> <small>(saat start total "+f(l.saatStart)+" VA)</small></li>"});
+h+="</ol><small>Beri jeda beberapa detik antar alat agar lonjakan reda. Matikan seluruh sesi ini sebelum menyalakan sesi berikutnya.</small></div>"});
+if(H.ditolak.length){h+='<div class="cd bad"><b>Tidak dapat dinyalakan pada daya ini:</b><ul>';
+H.ditolak.forEach(a=>{h+="<li>"+esc(a.nama)+" – puncak start "+f(a.puncak)+" VA &gt; batas "+f(H.batas)+" VA</li>"});h+="</ul>Pertimbangkan menaikkan daya langganan atau memakai alat dengan lonjakan lebih kecil.</div>"}
+h+='<p><button class="s" id="dl">Unduh CSV</button></p>';$("hasil").innerHTML=h;
+$("dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([C.toCSV(H)],{type:"text/csv"}));a.download="jadwal_setrum.csv";a.click()};$("hasil").scrollIntoView({behavior:"smooth"})}
+</script></body></html>
