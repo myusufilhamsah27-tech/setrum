@@ -33,21 +33,40 @@ ol li::before{content:counter(n);position:absolute;left:0;top:3px;width:28px;hei
 .pk{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.pg[hidden]{display:none}
 @media(max-width:640px){.hero{grid-template-columns:1fr;padding:24px 18px}.gr{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style></head><body><nav class="nv"><b>SETRUM</b><a href="#beranda">Beranda</a><a href="#rumah">Rumah</a><a href="#acara">Acara</a><a href="#cara">Cara kerja</a></nav>
+#epn .pn{flex:1 1 150px}#eal label{flex:1 1 170px}
+.lm{display:none}body.tl .lm{display:inline}.tl-s text{fill:var(--tx);font-size:9px}.tl-s{width:100%;display:block;margin:8px 0}
+.sim{display:grid;grid-template-columns:1fr 90px;gap:14px;align-items:center}.lv{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.trip .lv{transform:translateY(24px)}
+.chip{border:2px solid var(--bd);border-radius:999px;padding:3px 11px;background:var(--cd);font-size:.9rem;transition:background .2s,transform .2s}.chip.on{background:var(--volt);color:#1b1464;transform:scale(1.07)}
+table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:2px solid var(--bd);padding:6px 9px;text-align:left}th{background:var(--volt);color:#1b1464}.tbl{overflow-x:auto}
+.kt:nth-child(3){background:var(--mint);color:#1b1464}@media print{.nv,button,.pk,.hero,.dial{display:none!important}body{background:#fff;color:#000}.cd{box-shadow:none}}
+.how{background:var(--cd);border:3px dashed var(--bd);border-radius:12px;padding:8px 12px;margin:12px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}.tabs button[aria-pressed=true]{background:var(--pink);color:#fff}.s.on{background:var(--volt);color:#1b1464}
+.scx{overflow-x:auto}.scx .tl-s{min-width:640px}.act{position:sticky;bottom:12px;z-index:6;text-align:center}@media(max-width:640px){#rumah .dial svg{max-width:200px}}
+</style></head><body><nav class="nv"><b>SETRUM</b><a href="#beranda">Beranda</a><a href="#rumah">Rumah</a><a href="#acara">Acara</a><a href="#tantangan">Tantangan</a><a href="#cara">Cara kerja</a><a href="#validasi">Validasi</a></nav>
 <main><section id="beranda" class="pg"><div class="hero"><div><h1>Nyalakan semua, jangan sampai jeglek!</h1><p>SETRUM menyusun urutan menyalakan alat listrik agar lonjakan saat start tidak membuat MCB turun, dari kos kecil sampai panggung acara.</p></div>
-<div class="skala"><a class="kt" href="#rumah"><b>Rumah dan kos</b><span>Centang alat, dapat urutan menyalakan.</span></a><a class="kt" href="#acara"><b>Acara dan booth</b><span>Banyak panel dan area. Sedang disiapkan.</span></a></div></div>
-<h2>Kenapa MCB bisa turun?</h2><div class="cd"><p>Motor dan kompresor menarik arus beberapa kali lipat saat baru menyala. Kalau semua dinyalakan bersamaan, lonjakannya menumpuk dan melewati batas. Dengan urutan yang tepat, beban tidak pernah melewati batas.</p><div class="gr" id="gr"></div></div></section><section id="rumah" class="pg" hidden><section class="hero"><div><h1>Rumah dan kos</h1><p>Pilih paket cepat atau centang alatmu sendiri. Jarum meteran menunjukkan beban normal terhadap batas aman.</p></div>
+<div class="skala"><a class="kt" href="#rumah" data-g="g-muat"><b>Muat nggak kalau tambah alat?</b><span>Cek alat baru sebelum beli.</span></a><a class="kt" href="#acara"><b>Rencanakan listrik acara</b><span>Panel, jadwal, genset, dan fasa.</span></a><a class="kt" href="#rumah" data-g="g-token"><b>Hemat token listrik</b><span>Perkiraan tagihan dan umur token.</span></a></div></div>
+<p class="how"><b>Mulai dari mana?</b> Pilih salah satu kartu di atas, atau coba simulasinya dulu di bawah.</p><h2>Kenapa MCB bisa turun?</h2><div class="cd"><p>Motor dan kompresor menarik arus beberapa kali lipat saat baru menyala. Kalau semua dinyalakan bersamaan, lonjakannya menumpuk dan melewati batas. Dengan urutan yang tepat, beban tidak pernah melewati batas.</p><div class="gr" id="gr"></div></div><h2>Coba sendiri</h2><div class="cd"><div class="sim"><div class="dial"><svg viewBox="0 0 200 118" role="img" aria-label="Meteran simulasi"><path d="M20 100A80 80 0 0 1 91.6 20.4" stroke="var(--ok)"/><path d="M91.6 20.4A80 80 0 0 1 140 30.7" stroke="var(--volt)"/><path d="M140 30.7A80 80 0 0 1 180 100" stroke="var(--alarm)"/><g id="sn" style="transform-origin:100px 100px;transition:transform .6s cubic-bezier(.3,1.35,.5,1)"><line x1="100" y1="100" x2="30" y2="100" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></g><circle cx="100" cy="100" r="6" fill="currentColor"/></svg><b id="sv">0,0 VA</b><small id="sk"></small></div>
+<svg id="mcb" viewBox="0 0 60 100" role="img" aria-label="Saklar MCB"><rect x="5" y="5" width="50" height="90" rx="8" fill="var(--cd)" stroke="var(--bd)" stroke-width="3"/><rect x="17" y="24" width="26" height="54" rx="5" fill="var(--bd)" opacity=".25"/><rect class="lv" x="19" y="26" width="22" height="26" rx="4" fill="var(--pink)" stroke="var(--bd)" stroke-width="2"/><text x="30" y="18" text-anchor="middle" font-size="9" fill="currentColor">ON</text><text x="30" y="90" text-anchor="middle" font-size="9" fill="currentColor">OFF</text></svg></div>
+<div class="pk" id="ch"></div><div class="pk"><button id="sa">Nyalakan semua sekaligus</button><button class="s" id="sb">Pakai jadwal SETRUM</button></div><p id="sm">Coba tombol pertama, lalu yang kedua.</p></div></section><section id="rumah" class="pg" hidden><section class="hero"><div><h1>Rumah dan kos</h1><p>Pilih paket cepat atau centang alatmu sendiri. Jarum meteran menunjukkan beban normal terhadap batas aman.</p></div>
 <div class="dial"><svg viewBox="0 0 200 118" role="img" aria-label="Meteran beban"><path d="M20 100A80 80 0 0 1 91.6 20.4" stroke="var(--ok)"/><path d="M91.6 20.4A80 80 0 0 1 140 30.7" stroke="var(--volt)"/><path d="M140 30.7A80 80 0 0 1 180 100" stroke="var(--alarm)"/><text x="148" y="27" font-size="8" fill="currentColor">batas</text><g id="nd"><line x1="100" y1="100" x2="30" y2="100" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></g><circle cx="100" cy="100" r="6" fill="currentColor"/></svg>
-<b id="mt">0,0 VA</b><small id="mk"></small><p id="mm"></p></div></section><div class="cd"><b>Paket cepat:</b><div class="pk" id="pk"></div></div>
+<b id="mt">0,0 VA</b><small id="mk"></small><p id="mm"></p></div></section><div class="tabs"><button class="s" data-p="jadwal">Jadwal</button><button class="s" data-p="muat">Muat nggak?</button><button class="s" data-p="tagihan">Tagihan</button><button class="s" data-p="bantu">Alat bantu</button><button class="s" data-p="mcb">MCB turun?</button></div><div class="tp" data-p="jadwal"><p class="how"><b>Mulai di sini:</b> pilih daya langganan, centang alat yang kamu punya (atau pakai paket cepat), lalu klik Buat jadwal.</p><div class="cd"><b>Paket cepat:</b><div class="pk" id="pk"></div></div>
 <div class="cd"><label>Daya langganan (lihat di meteran atau token listrik):
 <select id="cap"><option>450</option><option selected>900</option><option>1300</option><option>2200</option><option>3500</option><option>4400</option><option>5500</option></select> VA</label>
 <label style="margin-left:12px">Metode: <select id="mt"><option value="1">Terbaik (FFD)</option><option value="0">Urutan input (FF)</option></select></label></div>
 <h2>1. Pilih alat</h2><div id="alat"></div>
 <div class="cd"><b>Alat lain:</b> <input id="cn" placeholder="Nama alat"> <input id="cw" type="number" min="1" placeholder="Watt">
 <select id="cj"><option value="r">Pemanas / tanpa motor</option><option value="e">Elektronik</option><option value="m">Motor / kompresor</option></select> <button class="s" id="ct">Tambah</button></div>
-<p><button id="go">Buat jadwal</button></p><div id="hasil"></div>
-<p><small>Nilai bawaan adalah perkiraan umum. Jika ada stiker pada alat, ubah kolom W sesuai stiker. Model ini konservatif (batas 80% dari daya langganan) dan hanya alat bantu perencanaan, bukan pengganti pemeriksaan oleh instalatir.</small></p>
-</section><section id="acara" class="pg" hidden><h2>Acara dan booth</h2><div class="cd"><p>Mode ini sedang disiapkan: beberapa panel dengan kapasitas sendiri, alat dikelompokkan per area, template acara, dan jadwal dengan jam mulai serta durasi.</p><a class="kt" href="#rumah"><b>Coba mode rumah dulu</b><span>Inti perhitungannya sama.</span></a></div></section><section id="cara" class="pg" hidden><h2>Cara kerja</h2><div class="cd"><ol><li><b>Ubah ke VA.</b> Daya semu = watt dibagi cos φ.</li><li><b>Hitung lonjakan.</b> Alat bermotor menarik beberapa kali beban normal sesaat saat dinyalakan.</li><li><b>Batas aman 80%.</b> Beban tidak boleh melewati 80% dari daya langganan.</li><li><b>Bagi ke sesi dan urutkan.</b> Alat dikelompokkan ke sesi, lonjakan terbesar dinyalakan lebih dulu.</li></ol><small>Diuji pada 20.000 himpunan terhadap pencarian semua urutan dan 20.000 jadwal acak: tidak ada pelanggaran batas aman.</small></div></section></main>
+<p class="act"><button id="go">Buat jadwal</button></p><div id="hasil"></div></div><div class="tp" data-p="muat" hidden><p class="how">Mau beli alat baru? Cek dulu muat atau tidak di daya rumahmu. Alat yang tercentang di tab Jadwal dianggap sudah kamu punya.</p><h2>Muat nggak kalau tambah alat?</h2><div class="cd" id="g-muat"><p>Alat yang tercentang di atas dianggap sudah kamu punya. Pilih alat baru yang mau dibeli:</p><div class="pk"><select id="mps"></select> <input id="mq" type="number" min="1" max="10" value="1"> unit <button id="mgo">Cek muat atau tidak</button></div><div id="mh"></div></div>
+</div><div class="tp" data-p="tagihan" hidden><p class="how">Perkiraan tagihan dan umur token dari alat yang tercentang di tab Jadwal.</p><h2>Token dan tagihan</h2><div class="cd" id="g-token"><p>Memakai alat yang tercentang dan kolom jam per hari.</p><label>Tarif <input id="tf" type="number" step=".01"> Rp/kWh</label> <label>Token <input id="tk" type="number" value="100000"> Rp</label> <button id="tgo">Hitung</button><div id="th"></div><small>Tarif bawaan mengikuti daya langganan (tarif PLN Oktober–Desember 2026; 900 VA diisi tarif non-subsidi Rp1.352, yang bersubsidi Rp605). Tarif ditinjau tiap triwulan, cek tagihanmu.</small></div>
+</div><div class="tp" data-p="bantu" hidden><p class="how">Jadwal harian, perbandingan inverter, simpan skenario, dan kartu hasil. Semuanya memakai alat yang tercentang di tab Jadwal.</p><h2>Alat bantu lain</h2><div class="cd"><div class="pk"><button class="s" id="hr">Jadwal harian</button><button class="s" id="inv">Jika AC dan kulkas inverter</button><button class="s" id="sv1">Simpan skenario</button><button class="s" id="ld">Muat skenario</button><button class="s" id="kt">Kartu hasil (gambar)</button></div><div id="xh"></div></div>
+</div><div class="tp" data-p="mcb" hidden><p class="how">Panduan umum kalau MCB sering turun. Bukan pengganti teknisi listrik.</p><h2>MCB sering turun?</h2><div class="cd"><label>Kapan turunnya? <select id="d1"><option value="a">Saat menyalakan satu alat tertentu</option><option value="b">Saat banyak alat menyala bersamaan</option><option value="c">Tiba-tiba, tanpa alat berat menyala</option><option value="d">Langsung turun lagi begitu dinaikkan</option></select></label> <button id="dgo">Lihat kemungkinan</button><div id="dh"></div></div>
+</div><p><small>Nilai bawaan adalah perkiraan umum. Jika ada stiker pada alat, ubah kolom W sesuai stiker. Model ini konservatif (batas 80% dari daya langganan) dan hanya alat bantu perencanaan, bukan pengganti pemeriksaan oleh instalatir.</small></p>
+</section><section id="acara" class="pg" hidden><div class="hero"><div><h1>Acara dan booth</h1><p>Buat panel dengan kapasitasnya, tempatkan alat per area, lalu SETRUM menjadwalkan tiap panel.</p></div><div class="skala"><a class="kt" href="#acara" data-t="0"><b>Template bazar kampus</b><span>3 panel: booth makanan, minuman, panggung kecil</span></a><a class="kt" href="#acara" data-t="1"><b>Template konser kecil</b><span>Panggung utama, booth, dan area VIP</span></a></div></div>
+<p class="how"><b>Alur:</b> 1 Sumber · 2 Panel · 3 Alat · 4 Jadwal · 5 Genset dan fasa. Mulai cepat dengan template di kanan atas.</p><h2>1. Sumber daya</h2><div class="cd"><label>Genset atau daya PLN: <input id="esu" type="number" min="1" step="0.5" value="10"> kVA</label> <small>Batas aman 80%.</small></div>
+<h2>2. Panel</h2><div class="cd"><div id="epn"></div><button class="s" id="eap">Tambah panel</button></div>
+<h2>3. Alat</h2><div class="cd"><label style="display:block;margin-bottom:8px"><input type="checkbox" id="elm"> <b>Linimasa:</b> atur jam mulai, durasi, dan jendela mundur tiap alat</label><div class="pk"><select id="eps"></select> <input id="eq" type="number" min="1" max="50" value="1"> unit di <select id="epp"></select> <button class="s" id="eat">Tambah alat</button></div><div id="eal"></div><small>Nilai bawaan alat adalah perkiraan umum; ubah kolom W sesuai spesifikasi. Alat dengan lonjakan (amplifier, kompresor, trafo) memakai faktor lonjakan perkiraan.</small></div>
+<p class="act"><button id="ego">Buat jadwal acara</button></p><div id="ehas"></div><h2>5. Genset dan fasa</h2><div class="cd"><p>Memakai semua alat di atas.</p><div class="pk"><button id="egn">Rencanakan genset dan fasa</button><button class="s" id="edg">Diagram satu garis</button><button class="s" id="epd">Cetak rencana (PDF)</button></div><div id="egh"></div></div></section><section id="tantangan" class="pg" hidden><h2>Tantangan: atur sendiri</h2><p class="how"><b>Cara main:</b> ketuk alat satu per satu untuk menyalakannya. Jaga agar beban saat start tidak melewati batas. Berhasil kalau semua alat menyala tanpa jeglek.</p><div class="cd"><div class="sim"><div class="dial"><svg viewBox="0 0 200 118" role="img" aria-label="Meteran tantangan"><path d="M20 100A80 80 0 0 1 91.6 20.4" stroke="var(--ok)"/><path d="M91.6 20.4A80 80 0 0 1 140 30.7" stroke="var(--volt)"/><path d="M140 30.7A80 80 0 0 1 180 100" stroke="var(--alarm)"/><g id="tn" style="transform-origin:100px 100px;transition:transform .6s cubic-bezier(.3,1.35,.5,1)"><line x1="100" y1="100" x2="30" y2="100" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></g><circle cx="100" cy="100" r="6" fill="currentColor"/></svg><b id="tv">0,0 VA</b><small id="tk2"></small></div><div id="tq"></div></div><div class="pk" id="tc"></div><p id="tm"></p><div class="pk"><button class="s" id="tr">Ulangi</button><button class="s" id="tb">Soal baru</button></div></div></section><section id="cara" class="pg" hidden><h2>Cara kerja</h2><div class="cd"><ol><li><b>Ubah ke VA.</b> Daya semu = watt dibagi cos φ.</li><li><b>Hitung lonjakan.</b> Alat bermotor menarik beberapa kali beban normal sesaat saat dinyalakan.</li><li><b>Batas aman 80%.</b> Beban tidak boleh melewati 80% dari daya langganan.</li><li><b>Bagi ke sesi dan urutkan.</b> Alat dikelompokkan ke sesi, lonjakan terbesar dinyalakan lebih dulu.</li></ol><small>Diuji pada 20.000 himpunan terhadap pencarian semua urutan dan 20.000 jadwal acak: tidak ada pelanggaran batas aman.</small></div></section><section id="validasi" class="pg" hidden><h2>Validasi</h2><div class="cd"><p>Perhitungan diuji terhadap program C++ acuan dan pencarian semua urutan (brute-force), dengan seed acak 2026.</p><div class="tbl"><table><tr><th>Uji</th><th>Hasil</th></tr><tr><td>Jadwal sesi vs brute-force (20.000 himpunan, 1–7 alat)</td><td>0 keputusan berbeda</td></tr><tr><td>Batas aman pada 20.000 jadwal acak</td><td>0 pelanggaran</td></tr><tr><td>Web vs program C++ (2.000 kasus acak)</td><td>identik</td></tr><tr><td>Linimasa vs brute-force (20.000 jadwal)</td><td>0 keputusan berbeda</td></tr><tr><td>Penjadwalan linimasa (5.000 kasus)</td><td>0 pelanggaran, 0 start di luar jendela</td></tr></table></div>
+<h3>Perbandingan metode (instalasi 3–12 alat)</h3><div class="tbl"><table><tr><th>Daya</th><th>FFD lebih sedikit sesi</th><th>Sama</th><th>FFD lebih banyak</th><th>Rata-rata sesi FFD / FF</th></tr><tr><td>900 VA</td><td>7,6%</td><td>91,9%</td><td>0,6%</td><td>3,005 / 3,075</td></tr><tr><td>1300 VA</td><td>7,8%</td><td>91,3%</td><td>0,8%</td><td>2,366 / 2,437</td></tr></table></div>
+<small>Pengujian ini membuktikan perhitungan sesuai model. Keakuratan nilai bawaan alat (daya, cos φ, lonjakan) bergantung pada verifikasi data, bukan pada uji ini.</small></div></section></main>
 <script>
 // SETRUM core - port dari setrum.cpp (logika murni, tanpa tampilan)
 // Dipakai di browser (<script src="setrum-core.js">) maupun Node (require).
@@ -206,14 +225,65 @@ ol li::before{content:counter(n);position:absolute;left:0;top:3px;width:28px;hei
     return baris.join("\n") + "\n";
   }
 
+
+  // ---- Linimasa: jam mulai dan durasi (menit). Alat: {mulai, durasi, akhirMulai?}; tanpa akhirMulai = jadwal tetap ----
+  // Muat tiap alat berurutan: pada setiap waktu start, beban alat yang sedang jalan + (alat yang sudah dinyalakan
+  // pada waktu sama) + puncak alat yang dinyalakan <= batas. Alat yang start bersamaan memakai urutan lonjakan terbesar.
+  function cekWaktu(P, batas) {
+    const T = Array.from(new Set(P.map((a) => a.s))).sort((x, y) => x - y);
+    const salah = []; let pS = 0, pT = 0;
+    for (const t of T) {
+      let b = 0;
+      for (const a of P) if (a.s < t && a.e > t) b += a.normal;
+      for (const a of urutkanNyala(P.filter((x) => x.s === t))) {
+        const tot = b + a.puncak;
+        pS = Math.max(pS, tot);
+        if (tot > batas + EPS) salah.push({ alat: a, saat: t, total: tot });
+        b += a.normal;
+      }
+      pT = Math.max(pT, b);
+    }
+    return { salah: salah, puncakStart: pS, puncakTetap: pT };
+  }
+  function profil(P) {
+    const T = Array.from(new Set(P.flatMap((a) => [a.s, a.e]))).sort((x, y) => x - y);
+    return T.map((t) => ({ t: t, beban: P.reduce((s, a) => s + (a.s <= t && a.e > t ? a.normal : 0), 0) }));
+  }
+  function jadwalWaktu(daftar, batas, langkah) {
+    langkah = langkah || 5;
+    const A = daftar.map((m, i) => {
+      const a = m.normal !== undefined ? m : buatAlat(m);
+      return Object.assign({}, a, { id: i, mulai: m.mulai, durasi: m.durasi, akhirMulai: m.akhirMulai });
+    });
+    const ditolak = A.filter((a) => a.puncak > batas + EPS);
+    const ok = A.filter((a) => a.puncak <= batas + EPS);
+    const flex = ok.filter((a) => a.akhirMulai > a.mulai).sort((x, y) => y.puncak - x.puncak);
+    const P = ok.filter((a) => !(a.akhirMulai > a.mulai)).map((a) => Object.assign(a, { s: a.mulai, e: a.mulai + a.durasi }));
+    const kunci = (x) => x.alat.id + "@" + x.saat;
+    const dasar = new Set(cekWaktu(P, batas).salah.map(kunci)); // pelanggaran bawaan jadwal tetap
+    const gagal = [];
+    for (const a of flex) {
+      let taruh = false;
+      for (let s = a.mulai; s <= a.akhirMulai && !taruh; s += langkah) {
+        a.s = s; a.e = s + a.durasi;
+        if (cekWaktu(P.concat([a]), batas).salah.every((x) => dasar.has(kunci(x)))) { P.push(a); taruh = true; }
+      }
+      if (!taruh) gagal.push(a);
+    }
+    const c = cekWaktu(P, batas);
+    return { batas: batas, penempatan: P.sort((x, y) => x.s - y.s), gagal: gagal, ditolak: ditolak,
+      pelanggaran: c.salah, puncakStart: c.puncakStart, puncakTetap: c.puncakTetap };
+  }
+
   const api = {
     MARGIN_AMAN, EPS, buatAlat, validasiAlat, validasiKapasitas,
-    urutkanNyala, sesiLayak, kelompokkan, rancang, toCSV,
+    urutkanNyala, sesiLayak, kelompokkan, rancang, toCSV, cekWaktu, jadwalWaktu, profil,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SetrumCore = api;
 })(typeof self !== "undefined" ? self : this);
 
+self.VER={}; // isi setelah verifikasi, contoh: self.VER["Kulkas 1 pintu"]="terukur"
 </script>
 <script>
 const C=SetrumCore,$=id=>document.getElementById(id),box=$("alat");let H=null;const EM={Dapur:"🍳",Pendingin:"❄️","Air & cuci":"💧",Elektronik:"💻","Alat saya":"⭐"};
@@ -225,8 +295,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function grup(g){const s=document.createElement("div");s.className="cd";s.innerHTML="<h3></h3><div></div>";s.firstChild.textContent=(EM[g]||"🔌")+" "+g;s.dataset.g=g;box.appendChild(s);return s}
 function baris(g,n,w,m,c,fk){const s=[...box.children].find(x=>x.dataset.g===g)||grup(g),d=document.createElement("div");
 d.className="r";d.dataset.m=m;d.dataset.c=c;d.dataset.f=fk;
-d.innerHTML='<label><input type="checkbox" class="k"> <span class="n"></span></label><input type="number" class="w" min="1" value="'+w+'"> W <input type="number" class="q" min="1" max="20" value="1"> unit';
-d.querySelector(".n").textContent=n;s.lastChild.appendChild(d);return d}
+d.innerHTML='<label><input type="checkbox" class="k"> <span class="ic"></span><span class="n"></span><small class="bg"></small></label><input type="number" class="w" min="1" value="'+w+'"> W <input type="number" class="q" min="1" max="20" value="1"> unit <input type="number" class="j" min="0" max="24" step=".5" value="'+jam(n)+'"> jam/hari';
+d.querySelector(".n").textContent=n;d.querySelector(".ic").textContent=ico(n)+" ";d.querySelector(".bg").textContent=" ("+(self.VER[n]||"perkiraan")+")";s.lastChild.appendChild(d);return d}
 P.forEach(p=>baris(...p));
 function ukur(){const b=+$("cap").value*.8;let t=0;box.querySelectorAll(".r").forEach(r=>{if(r.querySelector(".k").checked)t+=(+r.querySelector(".w").value||0)/+r.dataset.c*Math.max(1,Math.floor(+r.querySelector(".q").value||1))});
 const p=t/b*100;$("nd").style.transform="rotate("+Math.min(p,150)/150*180+"deg)";$("mt").textContent=f(t)+" VA";$("mk").textContent="dari batas aman "+f(b)+" VA ("+Math.round(p)+"%)";
@@ -240,14 +310,14 @@ q=Math.max(1,Math.min(20,Math.floor(+r.querySelector(".q").value||1)));if(!(w>=.
 for(let i=1;i<=q;i++)L.push({nama:q>1?n+" #"+i:n,watt:w,motor:r.dataset.m==="1",cosPhi:+r.dataset.c,faktor:+r.dataset.f})});
 if(bad||!L.length){$("hasil").innerHTML='<p class="bad">'+(bad||"Pilih minimal satu alat.")+"</p>";return}
 H=C.rancang(L,cap,$("mt").value==="1");tampil()};
-function tampil(){let h='<h2>2. Jadwal</h2><div class="cd"><span class="stp'+(H.ditolak.length?' no">Ada yang ditolak':'">Aman!')+'</span>Batas aman <b>'+f(H.batas)+" VA</b> (80% dari "+H.kapasitas+" VA). Jumlah sesi: <b>"+H.jumlahSesi+"</b> (batas bawah teoretis "+H.batasBawah+").</div>";
+function tampil(){let h='<h2>2. Jadwal</h2><div class="cd"><span class="stp'+(H.ditolak.length?' no">Ada yang ditolak':'">Aman!')+'</span>Batas aman <b>'+f(H.batas)+" VA</b> (80% dari "+H.kapasitas+" VA). Jumlah sesi: <b>"+H.jumlahSesi+"</b> (batas bawah teoretis "+H.batasBawah+").<br><small>Warna bar: hijau santai, kuning waspada, merah mendekati batas (masih di bawah batas).</small></div>";
 H.sesi.forEach((s,i)=>{h+='<div class="cd"><b>Sesi '+(i+1)+"</b> – beban normal "+f(s.bebanNormal)+" VA ("+f(s.persen)+'% dari batas)<div class="bar"><i style="width:'+Math.min(100,s.persen)+'%;background:'+(s.persen<70?"var(--ok)":s.persen<90?"var(--volt)":"var(--alarm)")+'"></i></div><ol>';
-s.langkah.forEach(l=>{h+="<li>Nyalakan <b>"+esc(l.alat.nama)+"</b> <small>(saat start total "+f(l.saatStart)+" VA)</small></li>"});
+s.langkah.forEach(l=>{h+="<li>"+ico(l.alat.nama)+" Nyalakan <b>"+esc(l.alat.nama)+"</b> <small>(saat start total "+f(l.saatStart)+" VA)</small></li>"});
 h+="</ol><small>Beri jeda beberapa detik antar alat agar lonjakan reda. Matikan seluruh sesi ini sebelum menyalakan sesi berikutnya.</small></div>"});
 if(H.ditolak.length){h+='<div class="cd bad"><b>Tidak dapat dinyalakan pada daya ini:</b><ul>';
 H.ditolak.forEach(a=>{h+="<li>"+esc(a.nama)+" – puncak start "+f(a.puncak)+" VA &gt; batas "+f(H.batas)+" VA</li>"});h+="</ul>Pertimbangkan menaikkan daya langganan atau memakai alat dengan lonjakan lebih kecil.</div>"}
-h+='<p><button class="s" id="dl">Unduh CSV</button></p>';$("hasil").innerHTML=h;
-$("dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([C.toCSV(H)],{type:"text/csv"}));a.download="jadwal_setrum.csv";a.click()};$("hasil").scrollIntoView({behavior:"smooth"})}
+h+=saran();h+='<p><button class="s" id="dl">Unduh CSV</button> <button class="s" id="wa">Bagikan ke WhatsApp</button> <button class="s" id="pr">Cetak / PDF</button></p>';$("hasil").innerHTML=h;
+$("dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([C.toCSV(H)],{type:"text/csv"}));a.download="jadwal_setrum.csv";a.click()};$("wa").onclick=wa;$("pr").onclick=()=>print();$("hasil").scrollIntoView({behavior:"smooth"})}
 
 const PAKET={"Kos 450 VA":[450,{"Kipas angin":1,"Lampu LED (per titik)":3,"Laptop + charger":1,"Rice cooker":1}],
 "Rumah 900 VA":[900,{"Kulkas 1 pintu":1,"Kipas angin":2,"TV LED":1,"Rice cooker":1,"Setrika":1,"Lampu LED (per titik)":6,"Laptop + charger":1}],
@@ -261,8 +331,128 @@ R.sesi.forEach(s=>{q.push([c,0]);let pf=0;s.langkah.forEach(l=>{q.push([c+.02,pf
 const g=(pts,xm,w)=>'<svg viewBox="0 0 300 170" role="img"><line x1="10" x2="290" y1="'+Y(b)+'" y2="'+Y(b)+'" stroke="var(--alarm)" stroke-dasharray="4 3"/><text x="12" y="'+(Y(b)-4)+'">batas '+f(b)+' VA</text><path class="ln" pathLength="1" stroke="'+w+'" d="'+pts.map((p,i)=>(i?"L":"M")+(10+p[0]/xm*280).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("")+'"/></svg>';
 function Y(y){return 158-y/top*135}
 $("gr").innerHTML='<div><b>Semua sekaligus</b>'+g([[0,0],[.02,sq],[.15,sn],[1,sn]],1,"var(--alarm)")+'<small>Puncak '+f(sq)+' VA: melewati batas, MCB turun.</small></div><div><b>Berurutan dalam sesi</b>'+g(q,c-.5,"var(--ok)")+'<small>Puncak tertinggi '+f(mx)+' VA: selalu di bawah batas.</small></div>'}
-function nav(){let h=(location.hash||"#beranda").slice(1);if(!["beranda","rumah","acara","cara"].includes(h))h="beranda";
+function nav(){let h=(location.hash||"#beranda").slice(1);if(!["beranda","rumah","acara","tantangan","cara","validasi"].includes(h))h="beranda";
 document.querySelectorAll(".pg").forEach(s=>s.hidden=s.id!==h);document.querySelectorAll(".nv a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+h));
-if(h==="beranda")gambar();if(h==="rumah"){$("nd").style.transform="rotate(180deg)";setTimeout(ukur,700)}scrollTo(0,0)}
+if(h==="beranda")gambar();if(h==="tantangan"&&!TD)tbaru();if(h==="rumah"){$("nd").style.transform="rotate(180deg)";setTimeout(ukur,700)}scrollTo(0,0)}
 addEventListener("hashchange",nav);nav();
+
+const EP=[["Sound system (amplifier 1000 W)",1000,1,.8,2.5,1140,180,0],["Lampu panggung LED par",100,0,.9,1,1140,180,0],["Moving head",300,1,.85,2,1140,180,0],["Layar LED atau proyektor",300,0,.9,1,1110,210,0],["Mixer + laptop",150,0,.9,1,1110,210,0],["Kulkas display",200,1,.8,3,540,780,0],["Freezer es krim",300,1,.8,4,540,780,0],["Mesin popcorn atau waffle",800,0,1,1,600,360,780],["Dispenser atau teko listrik",600,0,1,1,600,300,840],["Blender atau es serut",400,1,.8,3,660,300,840],["Kipas stand besar",70,1,.8,2,720,360,900],["Lampu tenda LED",15,0,.8,1,1020,300,0],["AC portabel (VIP)",900,1,.8,3,1080,240,1140]];
+const TP=[{s:10,p:[["Booth makanan",3500],["Booth minuman",3500],["Panggung kecil",4400]],a:[[7,2,0],[5,1,0],[11,6,0],[8,1,0],[9,2,1],[6,1,1],[5,1,1],[11,6,1],[0,1,2],[1,6,2],[4,1,2],[10,2,2]]},
+{s:15,p:[["Panggung utama",7700],["Booth",2200],["Area VIP",6600]],a:[[0,2,0],[1,12,0],[2,4,0],[3,1,0],[4,1,0],[5,2,1],[6,1,1],[7,1,1],[11,10,1],[12,2,2],[10,2,2],[5,1,2],[11,6,2]]}];
+let PN=[{n:"Panel A",c:3500},{n:"Panel B",c:2200}],AL=[];
+const ad=(i,q,p)=>{const e=EP[i];AL.push({n:e[0],w:e[1],m:!!e[2],c:e[3],f:e[4],q:q,p:p,t:e[5],d:e[6],x:e[7]})},ri=e=>{const r=e.target.closest(".r");return r?+r.dataset.i:-1},
+opt=(a,s)=>a.map((x,i)=>'<option value="'+i+'"'+(i===s?" selected":"")+">"+esc(x)+"</option>").join("");
+function eR(){const ps=PN.map(p=>p.n);$("epn").innerHTML=PN.map((p,i)=>'<div class="r" data-i="'+i+'"><input class="pn" value="'+esc(p.n)+'"> <input class="pc" type="number" min="100" value="'+p.c+'"> VA <button class="s x">Hapus</button></div>').join("");
+$("epp").innerHTML=opt(ps,0);$("eps").innerHTML=opt(EP.map(x=>x[0]),0);
+$("eal").innerHTML=AL.map((a,i)=>'<div class="r" data-i="'+i+'"><label>'+esc(a.n)+'</label><input class="w" type="number" min="1" value="'+a.w+'"> W <input class="q" type="number" min="1" max="50" value="'+a.q+'"> unit <select class="p">'+opt(ps,a.p)+'</select><span class="lm"> Mulai <input type="time" class="tm" value="'+hm(a.t)+'"> durasi <input class="dr" type="number" step=".5" min=".5" value="'+a.d/60+'"> jam, boleh mundur sampai <input type="time" class="xm" value="'+(a.x?hm(a.x):"")+'"></span><button class="s x">Hapus</button></div>').join("")||"<small>Belum ada alat. Pilih dari daftar atau pakai template.</small>"}
+$("epn").oninput=e=>{const i=ri(e);if(i<0)return;if(e.target.className==="pn")PN[i].n=e.target.value;else PN[i].c=+e.target.value};
+$("epn").onchange=e=>{if(e.target.className==="pn")eR()};
+$("epn").onclick=e=>{const i=ri(e);if(i<0||!e.target.classList.contains("x")||PN.length<2)return;PN.splice(i,1);AL.forEach(a=>{if(a.p===i)a.p=0;else if(a.p>i)a.p--});eR()};
+$("eap").onclick=()=>{PN.push({n:"Panel "+String.fromCharCode(65+PN.length%26),c:2200});eR()};
+$("eal").oninput=e=>{const i=ri(e);if(i<0)return;if(e.target.className==="w")AL[i].w=+e.target.value;if(e.target.className==="q")AL[i].q=+e.target.value;const c=e.target.className,v=e.target.value;if(c==="tm")AL[i].t=mn(v);if(c==="dr")AL[i].d=Math.round(v*60);if(c==="xm")AL[i].x=mn(v)};
+$("eal").onchange=e=>{const i=ri(e);if(i>=0&&e.target.className==="p")AL[i].p=+e.target.value};
+$("eal").onclick=e=>{const i=ri(e);if(i>=0&&e.target.classList.contains("x")){AL.splice(i,1);eR()}};
+$("eat").onclick=()=>{ad(+$("eps").value,Math.max(1,Math.floor(+$("eq").value||1)),+$("epp").value||0);eR()};
+document.querySelectorAll("[data-t]").forEach(a=>a.onclick=ev=>{ev.preventDefault();const t=TP[+a.dataset.t];$("esu").value=t.s;PN=t.p.map(p=>({n:p[0],c:p[1]}));AL=[];t.a.forEach(x=>ad(x[0],x[1],x[2]));eR();$("ehas").innerHTML="";$("eal").scrollIntoView({behavior:"smooth"})});
+function kartu(p,R){let h='<div class="cd"><span class="stp'+(R.ditolak.length?' no">Ada yang ditolak':'">Aman!')+'</span><b>'+esc(p.n)+"</b> – batas aman "+f(R.batas)+" VA, "+R.jumlahSesi+" sesi";
+R.sesi.forEach((s,i)=>{h+="<h3>Sesi "+(i+1)+" – "+f(s.bebanNormal)+" VA ("+f(s.persen)+'%)</h3><div class="bar"><i style="width:'+Math.min(100,s.persen)+"%;background:"+(s.persen<70?"var(--ok)":s.persen<90?"var(--volt)":"var(--alarm)")+'"></i></div><ol>';
+s.langkah.forEach(l=>{h+="<li>"+ico(l.alat.nama)+" Nyalakan <b>"+esc(l.alat.nama)+"</b> <small>(saat start total "+f(l.saatStart)+" VA)</small></li>"});h+="</ol>"});
+if(R.ditolak.length)h+='<p class="bad"><b>Tidak dapat dinyalakan di panel ini:</b> '+R.ditolak.map(a=>esc(a.nama)+" (puncak "+f(a.puncak)+" VA)").join(", ")+". Pindahkan ke panel berkapasitas lebih besar.</p>";return h+"</div>"}
+$("ego").onclick=()=>{const sb=(+$("esu").value||0)*1000;let err="";if(!(sb>=100))err="Isi sumber daya (kVA).";PN.forEach(p=>{if(!(p.c>=100))err="Kapasitas panel minimal 100 VA."});AL.forEach(a=>{if(!(a.w>=.1)||!(a.q>=1))err="Periksa daya dan jumlah alat."});
+if(err||!AL.length){$("ehas").innerHTML='<p class="bad">'+(err||"Tambahkan alat dulu.")+"</p>";return}
+if($("elm").checked)return linimasa(sb);let par=0,tolak=0,h="";PN.forEach((p,i)=>{const L=[];AL.filter(a=>a.p===i).forEach(a=>{for(let k=1;k<=a.q;k++)L.push({nama:a.q>1?a.n+" #"+k:a.n,watt:a.w,motor:a.m,cosPhi:a.c,faktor:a.f})});
+if(!L.length){h+='<div class="cd"><b>'+esc(p.n)+"</b> <small>belum ada alat</small></div>";return}const R=C.rancang(L,p.c,true);par+=Math.max(0,...R.sesi.map(s=>s.bebanNormal));tolak+=R.ditolak.length;h+=kartu(p,R)});
+const lim=sb*.8,ok=par<=lim&&!tolak;
+h='<h2>4. Jadwal acara</h2><div class="cd"><span class="stp'+(ok?'">Aman!':' no">Perlu dicek')+"</span>Sumber "+f(sb/1000)+" kVA (batas aman "+f(lim)+" VA). Beban normal bersamaan jika tiap panel menjalankan sesi terpadatnya: <b>"+f(par)+" VA</b> ("+Math.round(par/lim*100)+"% dari batas)."+(par>lim?' <span class="bad">Melebihi batas sumber: sumber minimal '+f(Math.ceil(par/.8/100)/10)+" kVA, atau pindahkan alat.</span>":"")+"<br><small>Panel menyala berdampingan. Nyalakan panel satu per satu agar lonjakan antar panel tidak menumpuk.</small></div>"+h;
+$("ehas").innerHTML=h;$("ehas").scrollIntoView({behavior:"smooth"})};
+const mn=v=>v?+v.slice(0,2)*60+ +v.slice(3,5):0,hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+$("elm").onchange=()=>document.body.classList.toggle("tl",$("elm").checked);
+function lg(R,b){const P=R.penempatan;if(!P.length)return"";const t0=Math.floor(Math.min(...P.map(a=>a.s))/60)*60,t1=Math.ceil(Math.max(...P.map(a=>a.e))/60)*60,X=t=>140+(t-t0)/(t1-t0)*490,G={};
+P.forEach(a=>{const n=a.nama.replace(/ #\d+$/,""),k=n+"|"+a.s+"|"+a.e;(G[k]=G[k]||{n:n,s:a.s,e:a.e,c:0,g:a.s-a.mulai,f:a.akhirMulai>a.mulai}).c++});
+const rw=Object.values(G).sort((x,y)=>x.s-y.s),H=14+rw.length*15,pr=C.profil(P),mx=Math.max(b,...pr.map(p=>p.beban))*1.1,Y=v=>H+140-v/mx*100;
+let s='<svg class="tl-s" viewBox="0 0 640 '+(H+150)+'" role="img">';
+for(let t=t0;t<=t1;t+=60)s+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="14" y2="'+(H+140)+'" stroke="var(--bd)" opacity=".25"/><text x="'+X(t)+'" y="10" text-anchor="middle">'+hm(t)+"</text>";
+rw.forEach((r,i)=>{s+='<text x="136" y="'+(25+i*15)+'" text-anchor="end">'+esc(r.n.slice(0,20))+(r.c>1?" ×"+r.c:"")+'</text><rect x="'+X(r.s)+'" y="'+(16+i*15)+'" width="'+(X(r.e)-X(r.s))+'" height="11" rx="3" fill="'+(r.g>0?"var(--pink)":r.f?"var(--mint)":"var(--blue)")+'" stroke="var(--bd)" stroke-width="1.5"/>'});
+let d="M"+X(pr[0].t)+" "+Y(0);pr.forEach((p,i)=>{d+="L"+X(p.t)+" "+Y(i?pr[i-1].beban:0)+"L"+X(p.t)+" "+Y(p.beban)});
+return '<div class="scx">'+s+'<path d="'+d+'" fill="var(--blue)" fill-opacity=".25" stroke="var(--blue)" stroke-width="2"/><line x1="140" x2="630" y1="'+Y(b)+'" y2="'+Y(b)+'" stroke="var(--alarm)" stroke-dasharray="4 3" stroke-width="2"/><text x="136" y="'+(Y(b)+3)+'" text-anchor="end">batas '+f(b)+"</text></svg></div>"}
+const ls=(a,j,fn)=>a.length?'<p class="bad"><b>'+j+"</b> "+a.map(fn).join(", ")+"</p>":"";
+function linimasa(sb){let h="",all=[],bad=0;
+PN.forEach((p,i)=>{const L=[];AL.filter(a=>a.p===i).forEach(a=>{for(let k=1;k<=a.q;k++)L.push({nama:a.q>1?a.n+" #"+k:a.n,watt:a.w,motor:a.m,cosPhi:a.c,faktor:a.f,mulai:a.t,durasi:Math.max(1,a.d),akhirMulai:a.x})});
+if(!L.length){h+='<div class="cd"><b>'+esc(p.n)+"</b> <small>belum ada alat</small></div>";return}
+const R=C.jadwalWaktu(L,p.c*.8,5),n=R.ditolak.length+R.gagal.length+R.pelanggaran.length;all=all.concat(R.penempatan);bad+=n;
+h+='<div class="cd"><span class="stp'+(n?' no">Perlu dicek':'">Aman!')+"</span><b>"+esc(p.n)+"</b> – batas aman "+f(R.batas)+" VA, beban normal tertinggi "+f(R.puncakTetap)+" VA"+lg(R,R.batas)+"<small>Biru: jadwal tetap. Mint: fleksibel, tidak bergeser. Merah muda: digeser agar aman. Geser bagan ke samping bila terpotong.</small>"+
+ls(R.gagal,"Tidak ada jam yang aman:",a=>esc(a.nama))+ls(R.ditolak,"Lonjakan melebihi batas panel:",a=>esc(a.nama)+" ("+f(a.puncak)+" VA)")+ls(R.pelanggaran,"Lonjakan start melebihi batas:",x=>esc(x.alat.nama)+" pukul "+hm(x.saat))+"</div>"});
+const lim=sb*.8,mx=Math.max(0,...C.profil(all).map(p=>p.beban)),ok=!bad&&mx<=lim;
+$("ehas").innerHTML='<h2>4. Linimasa acara</h2><div class="cd"><span class="stp'+(ok?'">Aman!':' no">Perlu dicek')+"</span>Sumber "+f(sb/1000)+" kVA (batas aman "+f(lim)+" VA). Beban normal gabungan semua panel tertinggi: <b>"+f(mx)+" VA</b> ("+Math.round(mx/lim*100)+"% dari batas)."+(mx>lim?' <span class="bad">Melebihi sumber: butuh minimal '+f(Math.ceil(mx/.8/100)/10)+" kVA atau geser jadwal.</span>":"")+"<br><small>Lonjakan antar panel belum dimodelkan: nyalakan panel yang jamnya bersamaan satu per satu.</small></div>"+h;$("ehas").scrollIntoView({behavior:"smooth"})}
+function ico(n){return/kulkas|freezer/i.test(n)?"🧊":/\bAC\b|kipas/i.test(n)?"🌬️":/rice|dispenser|teko|microwave|popcorn|waffle/i.test(n)?"🍳":/blender|es serut/i.test(n)?"🥤":/pompa|water|mesin cuci/i.test(n)?"💧":/setrika|hair/i.test(n)?"♨️":/TV|layar|proyektor/i.test(n)?"📺":/laptop|komputer|router|mixer/i.test(n)?"💻":/lampu|moving|par/i.test(n)?"💡":/sound/i.test(n)?"🔊":"🔌"}
+function saran(){const A=H.diterima.concat(H.ditolak),K=[450,900,1300,2200,3500,4400,5500],a=K.find(k=>C.rancang(A,k,true).ditolak.length===0),b=K.find(k=>{const R=C.rancang(A,k,true);return R.ditolak.length===0&&R.jumlahSesi===1}),m=A.reduce((x,y)=>y.puncak>x.puncak?y:x,A[0]);
+return'<div class="cd"><b>Perlu naik daya?</b><br>'+(H.ditolak.length?"Dengan "+H.kapasitas+" VA ada "+H.ditolak.length+" alat yang tidak bisa dinyalakan. ":"")+"Alat paling berat saat start: <b>"+esc(m.nama)+"</b> ("+f(m.puncak)+" VA). "+(a?"Daya terkecil agar semua alat bisa dinyalakan: <b>"+a+" VA</b>. ":"Ada alat yang melebihi 5500 VA, pertimbangkan alat lain. ")+(b?(b===a?"Pada daya itu semuanya bahkan bisa menyala bersamaan.":"Agar semuanya bisa menyala bersamaan tanpa jadwal: <b>"+b+" VA</b>."):"Menyala bersamaan butuh lebih dari 5500 VA.")+" <small>Biaya dan prosedur naik daya cek langsung ke PLN.</small></div>"}
+const sl=ms=>new Promise(r=>setTimeout(r,ms)),SR=C.rancang([["Pompa air",250,1,.8,2],["Setrika",350,0,1,1],["Kulkas",100,1,.8,2],["Kipas angin",50,1,.8,2],["Rice cooker",300,0,1,1],["TV LED",80,0,.9,1],["Lampu total",60,0,1,1]].map(a=>({nama:a[0],watt:a[1],motor:!!a[2],cosPhi:a[3],faktor:a[4]})),900,true),chip={};let run=0;
+SR.diterima.forEach(a=>{const c=document.createElement("span");c.className="chip";c.textContent=ico(a.nama)+" "+a.nama;chip[a.nama]=c;$("ch").appendChild(c)});
+function sv(v){$("sn").style.transform="rotate("+Math.min(v/SR.batas*100,150)/150*180+"deg)";$("sv").textContent=f(v)+" VA";$("sk").textContent=" dari batas "+f(SR.batas)+" VA"}
+function rs(){Object.values(chip).forEach(c=>c.classList.remove("on"));$("mcb").classList.remove("trip");sv(0)}
+$("sa").onclick=async()=>{const id=++run;rs();$("sm").textContent="Semua alat dinyalakan bersamaan...";await sl(400);if(id!==run)return;
+Object.values(chip).forEach(c=>c.classList.add("on"));const tot=SR.diterima.reduce((s,a)=>s+a.puncak,0);sv(tot);await sl(1100);if(id!==run)return;
+$("mcb").classList.add("trip");Object.values(chip).forEach(c=>c.classList.remove("on"));sv(0);$("sm").innerHTML='<b class="bad">Jeglek!</b> Lonjakan '+f(tot)+" VA melewati batas "+f(SR.batas)+" VA, MCB turun."};
+$("sb").onclick=async()=>{const id=++run;rs();
+for(const[i,s]of SR.sesi.entries()){let pf=0;for(const l of s.langkah){if(id!==run)return;$("sm").textContent="Sesi "+(i+1)+": nyalakan "+l.alat.nama;chip[l.alat.nama].classList.add("on");sv(l.saatStart);await sl(500);pf+=l.alat.normal;sv(pf);await sl(500)}
+if(id!==run)return;$("sm").textContent="Sesi "+(i+1)+" selesai. Matikan semuanya sebelum sesi berikutnya.";await sl(1000);Object.values(chip).forEach(c=>c.classList.remove("on"));sv(0);await sl(400)}
+if(id===run)$("sm").innerHTML='<b style="color:var(--ok)">Aman!</b> Semua alat menyala dalam '+SR.jumlahSesi+" sesi dan MCB tidak pernah turun."};
+function jam(n){return/kulkas|freezer/i.test(n)?8:/router/i.test(n)?24:/\bAC\b/i.test(n)?6:/kipas/i.test(n)?8:/lampu/i.test(n)?6:/TV|laptop|komputer/i.test(n)?5:/rice|dispenser/i.test(n)?2:/pompa/i.test(n)?1:/setrika|mesin cuci|hair|blender|teko|microwave|water/i.test(n)?.5:3}
+function kumpul(){const L=[];box.querySelectorAll(".r").forEach(r=>{if(!r.querySelector(".k").checked)return;const n=r.querySelector(".n").textContent,q=Math.max(1,Math.floor(+r.querySelector(".q").value||1));
+for(let i=1;i<=q;i++)L.push({nama:q>1?n+" #"+i:n,watt:+r.querySelector(".w").value,motor:r.dataset.m==="1",cosPhi:+r.dataset.c,faktor:+r.dataset.f,jam:+r.querySelector(".j").value||0})});return L}
+function wa(){const t="SETRUM – "+H.kapasitas+" VA: "+H.jumlahSesi+" sesi, "+H.ditolak.length+" alat ditolak.\n"+H.sesi.map((s,i)=>"Sesi "+(i+1)+": "+s.langkah.map(l=>l.alat.nama).join(" → ")).join("\n")+"\nCoba sendiri: "+location.href.split("#")[0];open("https://wa.me/?text="+encodeURIComponent(t))}
+const TF={450:415,900:1352,1300:1444.7,2200:1444.7,3500:1699.53,4400:1699.53,5500:1699.53},tfi=()=>{$("tf").value=TF[$("cap").value]};$("cap").addEventListener("change",tfi);tfi();
+document.querySelectorAll("[data-g]").forEach(a=>a.addEventListener("click",()=>setTimeout(()=>{tab(a.dataset.g==="g-muat"?"muat":"tagihan");scrollTo(0,0)},150)));
+$("mps").innerHTML=P.map((p,i)=>'<option value="'+i+'">'+esc(p[1])+"</option>").join("");
+$("mgo").onclick=()=>{const L=kumpul(),cap=+$("cap").value,p=P[+$("mps").value],q=Math.max(1,Math.floor(+$("mq").value||1));
+if(!L.length){$("mh").innerHTML='<p class="bad">Centang alat yang sudah kamu punya dulu.</p>';return}
+const N=L.concat(Array.from({length:q},(_,i)=>({nama:"+ "+p[1]+(q>1?" #"+(i+1):""),watt:p[2],motor:!!p[3],cosPhi:p[4],faktor:p[5]}))),A=C.rancang(L,cap,true),B=C.rancang(N,cap,true),a=[450,900,1300,2200,3500,4400,5500].find(k=>C.rancang(N,k,true).ditolak.length===0),
+v=B.ditolak.length>A.ditolak.length?["no","Tidak muat di "+cap+" VA: alat baru atau alat lain terlalu berat saat start."]:B.jumlahSesi>A.jumlahSesi?["no","Muat, tetapi perlu dijadwalkan dalam "+B.jumlahSesi+" sesi (sebelumnya "+A.jumlahSesi+")."]:["","Muat tanpa menambah sesi."];
+$("mh").innerHTML='<div class="cd"><span class="stp '+v[0]+'">'+(v[0]?"Perlu dicek":"Aman!")+"</span>"+v[1]+"<br>Sebelum: "+A.jumlahSesi+" sesi, "+A.ditolak.length+" ditolak. Sesudah: "+B.jumlahSesi+" sesi, "+B.ditolak.length+" ditolak. "+(a?"Daya terkecil yang cukup: <b>"+a+" VA</b>.":"Butuh lebih dari 5500 VA.")+"<br><small>Biaya naik daya cek ke PLN.</small></div>"};
+$("tgo").onclick=()=>{const L=kumpul(),t=+$("tf").value,tok=+$("tk").value;if(!L.length){$("th").innerHTML='<p class="bad">Centang alat yang kamu pakai.</p>';return}
+const k=L.map(a=>({n:a.nama,k:a.watt*a.jam/1000})).sort((x,y)=>y.k-x.k),hr=k.reduce((s,x)=>s+x.k,0),rp=hr*t,id=x=>Math.round(x).toLocaleString("id-ID");
+$("th").innerHTML='<div class="cd">Perkiraan <b>'+f(hr)+" kWh/hari</b> ≈ <b>"+f(hr*30)+" kWh/bulan</b> ≈ <b>Rp "+id(rp*30)+"/bulan</b>."+(tok>0&&rp>0?" Token Rp "+id(tok)+" cukup sekitar <b>"+Math.floor(tok/rp)+" hari</b>.":"")+"<br>Paling boros: "+k.slice(0,3).map(x=>esc(x.n)+" ("+f(x.k*30)+" kWh/bln)").join(", ")+'.<br><small>Perkiraan kasar: jam kulkas dan AC dihitung sebagai jam efektif kompresor menyala, biaya admin tidak dihitung.</small></div>'};
+$("egn").onclick=()=>{if(!AL.length){$("egh").innerHTML='<p class="bad">Tambahkan alat dulu.</p>';return}const tl=$("elm").checked,A=[];
+AL.forEach(a=>{for(let k=1;k<=a.q;k++){const x=C.buatAlat({nama:a.n+(a.q>1?" #"+k:""),watt:a.w,motor:a.m,cosPhi:a.c,faktor:a.f});x.s=a.t;x.e=a.t+Math.max(1,a.d);A.push(x)}});
+const ZS=[5,7.5,10,15,20,25,30,40,50,60,80,100,125,150],z=ZS.find(s=>tl?C.cekWaktu(A,s*800).salah.length===0:C.sesiLayak(A,s*800).layak),need=tl?Math.max(...C.profil(A).map(p=>p.beban)):A.reduce((s,a)=>s+a.normal,0),F=[0,0,0];
+A.slice().sort((x,y)=>y.normal-x.normal).forEach(a=>{F[F.indexOf(Math.min(...F))]+=a.normal});const mx=Math.max(...F);
+$("egh").innerHTML="<p>Beban normal "+(tl?"tertinggi menurut jam":"jika semua menyala bersamaan")+": <b>"+f(need)+" VA</b>. "+(z?"Genset terkecil dari ukuran umum yang cukup: <b>"+z+" kVA</b> (batas aman 80%, lonjakan start ikut diperiksa).":"Lebih dari 150 kVA: bagi ke beberapa genset.")+"</p><h3>Pembagian fasa R, S, T (alat satu fasa)</h3>"+F.map((v,i)=>"<div>"+"RST"[i]+" – "+f(v)+' VA<div class="bar"><i style="width:'+(mx?v/mx*100:0)+'%;background:var(--blue)"></i></div></div>').join("")+"<small>Selisih fasa terbesar dan terkecil: "+f(mx-Math.min(...F))+" VA. Ini perkiraan awal; pembagian nyata dan ukuran genset diputuskan bersama instalatir atau penyedia genset.</small>"};
+const nol=m=>{$("xh").innerHTML='<p class="bad">'+m+"</p>"};
+function rut(n,j){const M=Math.max,r=[[/kulkas|freezer|router/i,0,1440,0],[/pompa/i,330,60,540],[/rice/i,360,60,480],[/setrika/i,390,45,480],[/mesin cuci/i,480,60,660],[/microwave|teko|dispenser/i,420,30,540],[/blender|hair/i,420,20,540],[/water/i,330,30,420],[/\bAC\b/i,1260,M(30,j*60),1320],[/TV|komputer|laptop/i,1140,M(60,j*60),1200],[/lampu/i,1080,M(60,j*60),1140],[/kipas/i,1200,M(60,j*60),1260]],x=r.find(a=>a[0].test(n))||[0,720,M(30,j*60),960];return{mulai:x[1],durasi:x[2],akhirMulai:x[3]}}
+$("hr").onclick=()=>{const L=kumpul(),b=$("cap").value*.8;if(!L.length)return nol("Centang alat dulu.");
+const R=C.jadwalWaktu(L.map(a=>Object.assign(a,rut(a.nama,a.jam))),b,5),n=R.gagal.length+R.ditolak.length+R.pelanggaran.length;
+$("xh").innerHTML='<div class="cd"><span class="stp'+(n?' no">Perlu dicek':'">Aman!')+"</span><b>Jadwal harian</b> – batas aman "+f(b)+" VA, beban tertinggi "+f(R.puncakTetap)+" VA"+lg(R,b)+"<small>Jam pemakaian adalah kebiasaan umum yang bisa digeser; merah muda = digeser agar aman. Geser bagan ke samping bila terpotong.</small>"+ls(R.gagal,"Tidak ada jam aman:",a=>esc(a.nama))+ls(R.ditolak,"Terlalu berat saat start:",a=>esc(a.nama))+"</div>"};
+$("inv").onclick=()=>{const L=kumpul(),cap=+$("cap").value;if(!L.length)return nol("Centang alat dulu.");
+const M=L.map(a=>/kulkas|freezer|\bAC\b/i.test(a.nama)?Object.assign({},a,{faktor:Math.min(a.faktor,1.5),cosPhi:Math.max(a.cosPhi,.9)}):a),A=C.rancang(L,cap,true),B=C.rancang(M,cap,true);
+$("xh").innerHTML='<div class="cd">Sekarang: '+A.jumlahSesi+" sesi, "+A.ditolak.length+" ditolak. Jika AC, kulkas, dan freezer berteknologi inverter (asumsi lonjakan 1,5× dan cos φ 0,9): <b>"+B.jumlahSesi+" sesi, "+B.ditolak.length+" ditolak</b>.<br><small>Asumsi perkiraan; verifikasi dengan pengukuran alat yang akan dibeli.</small></div>"};
+$("sv1").onclick=()=>{try{localStorage.setItem("setrum",JSON.stringify({cap:$("cap").value,rows:[...box.querySelectorAll(".r")].map(r=>[r.querySelector(".n").textContent,r.querySelector(".k").checked,r.querySelector(".w").value,r.querySelector(".q").value,r.querySelector(".j").value,r.dataset.m,r.dataset.c,r.dataset.f])}));$("xh").innerHTML="<p>Skenario tersimpan di browser ini.</p>"}catch(e){nol("Browser tidak mengizinkan penyimpanan.")}};
+$("ld").onclick=()=>{try{const s=JSON.parse(localStorage.getItem("setrum"));if(!s)throw 0;$("cap").value=s.cap;s.rows.forEach(a=>{const r=[...box.querySelectorAll(".r")].find(x=>x.querySelector(".n").textContent===a[0])||baris("Alat saya",a[0],a[2],+a[5],+a[6],+a[7]);r.querySelector(".k").checked=a[1];r.querySelector(".w").value=a[2];r.querySelector(".q").value=a[3];r.querySelector(".j").value=a[4]});ukur();tfi();$("xh").innerHTML="<p>Skenario dimuat.</p>"}catch(e){nol("Belum ada skenario tersimpan.")}};
+$("kt").onclick=()=>{if(!H)return nol("Buat jadwal dulu.");const c=document.createElement("canvas");c.width=900;c.height=480;const x=c.getContext("2d");x.fillStyle="#2f5bff";x.fillRect(0,0,900,480);x.fillStyle="#ffd500";x.fillRect(30,30,840,420);x.strokeStyle="#1b1464";x.lineWidth=6;x.strokeRect(30,30,840,420);x.fillStyle="#1b1464";
+x.font="900 54px Arial";x.fillText("SETRUM",60,110);x.font="bold 34px Arial";x.fillText(H.kapasitas+" VA: "+(H.ditolak.length?"Perlu dicek":"Aman!"),60,175);x.font="26px Arial";x.fillText(H.jumlahSesi+" sesi, "+H.ditolak.length+" alat ditolak",60,225);
+H.sesi.slice(0,4).forEach((s,i)=>x.fillText("Sesi "+(i+1)+": "+s.langkah.map(l=>l.alat.nama).join(" > ").slice(0,50),60,285+i*38));x.font="20px Arial";x.fillText("Dibuat dengan SETRUM",60,430);
+const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="kartu_setrum.png";a.click()};
+const DG={a:"Kemungkinan lonjakan start alat itu (motor atau kompresor) melebihi batas. Nyalakan sendirian tanpa alat lain, cek apakah alat itu ditolak di SETRUM, dan pertimbangkan naik daya atau alat berteknologi inverter.",b:"Kemungkinan beban total melebihi batas. Pakai Buat jadwal untuk membagi alat ke beberapa sesi dan matikan alat pemanas yang tidak perlu.",c:"Bisa jadi MCB melemah atau ada gangguan, bukan sekadar kelebihan beban. Jangan mengganti MCB dengan rating lebih besar. Panggil teknisi listrik.",d:"Waspada: ini bisa tanda korsleting. Cabut semua alat dan jangan menaikkan MCB berulang kali. Jika masih turun setelah semua alat dicabut, segera hubungi teknisi listrik atau PLN."};
+$("dgo").onclick=()=>{const v=$("d1").value;$("dh").innerHTML='<p'+(v>"b"?' class="bad"':"")+">"+DG[v]+"<br><small>Ini panduan umum, bukan diagnosa. Gangguan listrik sebaiknya diperiksa teknisi berwenang.</small></p>"};
+$("edg").onclick=()=>{const n=PN.length,w=620/n,h=70+Math.min(Math.max(1,...PN.map((p,i)=>AL.filter(a=>a.p===i).length)),10)*12;
+let s='<svg class="tl-s" viewBox="0 0 640 '+(h+80)+'" role="img"><rect x="220" y="6" width="200" height="34" rx="8" fill="var(--volt)" stroke="var(--bd)" stroke-width="2.5"/><text x="320" y="27" text-anchor="middle" style="fill:#1b1464;font-weight:bold">Sumber '+(+$("esu").value||0)+' kVA</text><line x1="320" y1="40" x2="320" y2="60" stroke="var(--bd)" stroke-width="2"/><line x1="'+(10+w/2)+'" y1="60" x2="'+(10+w*(n-.5))+'" y2="60" stroke="var(--bd)" stroke-width="2"/>';
+PN.forEach((p,i)=>{const x=10+i*w;s+='<line x1="'+(x+w/2)+'" y1="60" x2="'+(x+w/2)+'" y2="80" stroke="var(--bd)" stroke-width="2"/><rect x="'+(x+3)+'" y="80" width="'+(w-6)+'" height="'+(h-10)+'" rx="8" fill="var(--cd)" stroke="var(--bd)" stroke-width="2.5"/><text x="'+(x+w/2)+'" y="98" text-anchor="middle" style="font-weight:bold">'+esc(p.n)+'</text><text x="'+(x+w/2)+'" y="110" text-anchor="middle">'+p.c+" VA</text>";
+AL.filter(a=>a.p===i).slice(0,10).forEach((a,j)=>{s+='<text x="'+(x+8)+'" y="'+(126+j*12)+'">'+esc(a.n.slice(0,26))+" ×"+a.q+"</text>"})});$("egh").innerHTML='<div class="scx">'+s+"</svg></div>"};
+$("epd").onclick=()=>print();
+function tab(n){document.querySelectorAll(".tp").forEach(s=>s.hidden=s.dataset.p!==n);document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===n))}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab(b.dataset.p);scrollTo(0,0)});tab("jadwal");
+var TD=null,TO=[],TT=0;
+const uOk=(a,b)=>{let x=0;for(const e of a){if(x+e.puncak>b+1e-9)return false;x+=e.normal}return true},mk=(n,w,m,c,k)=>C.buatAlat({nama:n,watt:w,motor:!!m,cosPhi:c,faktor:k});
+function tbaru(){let A,b,ok=false;for(let k=0;k<500&&!ok;k++){b=(Math.random()<.5?900:1300)*.8;A=P.slice().sort(()=>Math.random()-.5).slice(0,5).map(p=>mk(p[1],p[2],p[3],p[4],p[5]));
+ok=A.every(a=>a.puncak<=b)&&C.sesiLayak(A,b).layak&&!uOk(A.slice().sort((x,y)=>x.puncak-x.normal-(y.puncak-y.normal)),b)}
+if(!ok){b=720;A=[mk("Kipas angin",50,1,.8,2),mk("Setrika",350,0,1,1),mk("Rice cooker",300,0,1,1)]}TD={A:A,b:b,cap:b/.8};TT=0;tulang()}
+function tulang(){TO=[];TT++;tdial(0);$("tq").innerHTML="Percobaan<br><b>"+TT+"</b>";$("tm").textContent="Daya "+TD.cap+" VA, batas aman "+f(TD.b)+" VA. Ketuk alat untuk menyalakannya.";$("tc").innerHTML="";
+TD.A.forEach(a=>{const c=document.createElement("button");c.className="s";c.textContent=ico(a.nama)+" "+a.nama+" · normal "+f(a.normal)+" · start "+f(a.puncak);c.onclick=()=>tnyala(a,c);$("tc").appendChild(c)})}
+function tdial(v){$("tn").style.transform="rotate("+Math.min(v/TD.b*100,150)/150*180+"deg)";$("tv").textContent=f(v)+" VA";$("tk2").textContent=" dari batas "+f(TD.b)+" VA"}
+function tnyala(a,c){if(c.disabled)return;const x=TO.reduce((s,e)=>s+e.normal,0),st=x+a.puncak;tdial(st);
+if(st>TD.b+1e-9){$("tm").innerHTML='<b class="bad">Jeglek!</b> Saat menyalakan '+esc(a.nama)+" beban mencapai "+f(st)+" VA, melewati batas "+f(TD.b)+" VA."+(TT>1?" Petunjuk: nyalakan dulu alat yang lonjakan startnya (start dikurangi normal) paling besar.":"");setTimeout(tulang,1900);return}
+TO.push(a);c.disabled=true;c.classList.add("on");setTimeout(()=>tdial(x+a.normal),500);
+if(TO.length===TD.A.length)$("tm").innerHTML='<b style="color:var(--ok)">Berhasil!</b> Semua alat menyala di percobaan ke-'+TT+". Urutan SETRUM: "+esc(C.sesiLayak(TD.A,TD.b).urutan.map(e=>e.nama).join(" → "))+".";else $("tm").textContent="Menyala: "+TO.map(e=>e.nama).join(", ")+". Beban normal "+f(x+a.normal)+" VA."}
+$("tr").onclick=tulang;$("tb").onclick=tbaru;
+eR();
 </script></body></html>
