@@ -69,15 +69,12 @@ table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:2px solid va
 <small>Pengujian ini membuktikan perhitungan sesuai model. Keakuratan nilai bawaan alat (daya, cos φ, lonjakan) bergantung pada verifikasi data, bukan pada uji ini.</small></div></section></main>
 <script>
 // SETRUM core - port dari setrum.cpp (logika murni, tanpa tampilan)
-// Dipakai di browser (<script src="setrum-core.js">) maupun Node (require).
 (function (root) {
   "use strict";
 
-  const MARGIN_AMAN = 0.8; // batas pemakaian = 80% dari kapasitas (VA)
+  const MARGIN_AMAN = 0.8;
   const EPS = 1e-9;
 
-  // Membuat objek alat dan menghitung daya semu.
-  // in: { nama, watt, motor (bool), cosPhi (opsional), faktor (opsional) }
   function buatAlat(in_) {
     const motor = !!in_.motor;
     const cosPhi = in_.cosPhi != null ? Number(in_.cosPhi) : motor ? 0.8 : 1.0;
@@ -90,12 +87,11 @@ table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:2px solid va
       cosPhi: cosPhi,
       motor: motor,
       faktor: faktor,
-      normal: normal, // VA saat berjalan normal
-      puncak: normal * faktor, // VA sesaat saat dihidupkan
+      normal: normal,
+      puncak: normal * faktor,
     };
   }
 
-  // Validasi masukan (rentang sama dengan program C++). Mengembalikan daftar pesan galat.
   function validasiAlat(in_) {
     const galat = [];
     const nama = String(in_.nama == null ? "" : in_.nama).trim();
@@ -118,13 +114,10 @@ table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:2px solid va
     return k >= 100 && k <= 100000 ? [] : ["Kapasitas harus 100 s.d. 100000 VA."];
   }
 
-  // Urut nyala terbaik: lonjakan (puncak - normal) terbesar lebih dulu (stabil).
   function urutkanNyala(sesi) {
     return sesi.slice().sort((a, b) => b.puncak - b.normal - (a.puncak - a.normal));
   }
 
-  // Satu sesi layak jika, dinyalakan berurutan, beban normal yang sudah menyala
-  // + puncak alat yang sedang dinyalakan <= batas.
   function sesiLayak(sesi, batas) {
     const urut = urutkanNyala(sesi);
     let berjalan = 0;
@@ -135,10 +128,9 @@ table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:2px solid va
     return { layak: true, urutan: urut };
   }
 
-  // Bin packing: First-Fit (urutan input) atau First-Fit Decreasing (terbesarDulu).
   function kelompokkan(daftar, batas, terbesarDulu) {
     let d = daftar.slice();
-    if (terbesarDulu) d.sort((a, b) => b.puncak - a.puncak); // sort stabil (ES2019)
+    if (terbesarDulu) d.sort((a, b) => b.puncak - a.puncak);
     const semua = [];
     for (const a of d) {
       let masuk = false;
@@ -155,7 +147,6 @@ table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:2px solid va
     return semua;
   }
 
-  // Alur lengkap: terima/tolak -> kelompokkan -> susun jadwal.
   function rancang(daftarMentah, kapasitas, terbesarDulu) {
     const batas = kapasitas * MARGIN_AMAN;
     const diterima = [];
@@ -192,9 +183,9 @@ table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:2px solid va
     };
   }
 
-  // ---- Ekspor CSV (10 kolom, format sama dengan setrum.cpp) ----
   function csvSel(s) {
-    return /[,"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    return /[,"
+]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
   function toCSV(hasil) {
     const f1 = (v) => v.toFixed(1);
@@ -222,11 +213,11 @@ table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:2px solid va
         ].join(",")
       );
     });
-    return baris.join("\n") + "\n";
+    return baris.join("
+") + "
+";
   }
 
-
-  // ---- Linimasa: jam mulai dan durasi (menit). Alat: {mulai, durasi, akhirMulai?}; tanpa akhirMulai = jadwal tetap ----
   function cekWaktu(P, batas) {
     const T = Array.from(new Set(P.map((a) => a.s))).sort((x, y) => x - y);
     const salah = []; let pS = 0, pT = 0;
@@ -258,7 +249,7 @@ table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:2px solid va
     const flex = ok.filter((a) => a.akhirMulai > a.mulai).sort((x, y) => y.puncak - x.puncak);
     const P = ok.filter((a) => !(a.akhirMulai > a.mulai)).map((a) => Object.assign(a, { s: a.mulai, e: a.mulai + a.durasi }));
     const kunci = (x) => x.alat.id + "@" + x.saat;
-    const dasar = new Set(cekWaktu(P, batas).salah.map(kunci)); // pelanggaran bawaan jadwal tetap
+    const dasar = new Set(cekWaktu(P, batas).salah.map(kunci));
     const gagal = [];
     for (const a of flex) {
       let taruh = false;
@@ -281,7 +272,7 @@ table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:2px solid va
   else root.SetrumCore = api;
 })(typeof self !== "undefined" ? self : this);
 
-self.VER={}; // isi setelah verifikasi, contoh: self.VER["Kulkas 1 pintu"]="terukur"
+self.VER={};
 </script>
 <script>
 const C=SetrumCore,$=id=>document.getElementById(id),box=$("alat");let H=null;const EM={Dapur:"🍳",Pendingin:"❄️","Air & cuci":"💧",Elektronik:"💻","Alat saya":"⭐"};
@@ -308,6 +299,7 @@ q=Math.max(1,Math.min(20,Math.floor(+r.querySelector(".q").value||1)));if(!(w>=.
 for(let i=1;i<=q;i++)L.push({nama:q>1?n+" #"+i:n,watt:w,motor:r.dataset.m==="1",cosPhi:+r.dataset.c,faktor:+r.dataset.f})});
 if(bad||!L.length){$("hasil").innerHTML='<p class="bad">'+(bad||"Pilih minimal satu alat.")+"</p>";return}
 H=C.rancang(L,cap,$("mt").value==="1");tampil()};
+$("mt").onchange=()=>{if($("hasil").innerHTML)$("go").click()};
 function tampil(){let h='<h2>2. Jadwal</h2><div class="cd"><span class="stp'+(H.ditolak.length?' no">Ada yang ditolak':'">Aman!')+'</span>Batas aman <b>'+f(H.batas)+" VA</b> (80% dari "+H.kapasitas+" VA). Jumlah sesi: <b>"+H.jumlahSesi+"</b> (batas bawah teoretis "+H.batasBawah+").<br><small>Warna bar: hijau santai, kuning waspada, merah mendekati batas (masih di bawah batas).</small></div>";
 H.sesi.forEach((s,i)=>{h+='<div class="cd"><b>Sesi '+(i+1)+"</b> – beban normal "+f(s.bebanNormal)+" VA ("+f(s.persen)+'% dari batas)<div class="bar"><i style="width:'+Math.min(100,s.persen)+'%;background:'+(s.persen<70?"var(--ok)":s.persen<90?"var(--volt)":"var(--alarm)")+'"></i></div><ol>';
 s.langkah.forEach(l=>{h+="<li>"+ico(l.alat.nama)+" Nyalakan <b>"+esc(l.alat.nama)+"</b> <small>(saat start total "+f(l.saatStart)+" VA)</small></li>"});
@@ -383,7 +375,7 @@ h+='<div class="cd"><span class="stp'+(n?' no">Perlu dicek':'">Aman!')+"</span><
 ls(R.gagal,"Tidak ada jam yang aman:",a=>esc(a.nama))+ls(R.ditolak,"Lonjakan melebihi batas panel:",a=>esc(a.nama)+" ("+f(a.puncak)+" VA)")+ls(R.pelanggaran,"Lonjakan start melebihi batas:",x=>esc(x.alat.nama)+" pukul "+hm(x.saat))+"</div>"});
 const lim=sb*.8,mx=Math.max(0,...C.profil(all).map(p=>p.beban)),ok=!bad&&mx<=lim;
 $("ehas").innerHTML='<h2>4. Linimasa acara</h2><div class="cd"><span class="stp'+(ok?'">Aman!':' no">Perlu dicek')+"</span>Sumber "+f(sb/1000)+" kVA (batas aman "+f(lim)+" VA). Beban normal gabungan semua panel tertinggi: <b>"+f(mx)+" VA</b> ("+Math.round(mx/lim*100)+"% dari batas)."+(mx>lim?' <span class="bad">Melebihi sumber: butuh minimal '+f(Math.ceil(mx/.8/100)/10)+" kVA atau geser jadwal.</span>":"")+"<br><small>Lonjakan antar panel belum dimodelkan: nyalakan panel yang jamnya bersamaan satu per satu.</small></div>"+h;$("ehas").scrollIntoView({behavior:"smooth"})}
-function ico(n){return/kulkas|freezer/i.test(n)?"🧊":/\bAC\b|kipas/i.test(n)?"🌬️":/rice|dispenser|teko|microwave|popcorn|waffle/i.test(n)?"🍳":/blender|es serut/i.test(n)?"🥤":/pompa|water|mesin cuci/i.test(n)?"💧":/setrika|hair/i.test(n)?"♨️":/TV|layar|proyektor/i.test(n)?"📺":/laptop|komputer|router|mixer/i.test(n)?"💻":/lampu|moving|par/i.test(n)?"💡":/sound/i.test(n)?"🔊":"🔌"}
+function ico(n){return/kulkas|freezer/i.test(n)?"🧊":/AC|kipas/i.test(n)?"🌬️":/rice|dispenser|teko|microwave|popcorn|waffle/i.test(n)?"🍳":/blender|es serut/i.test(n)?"🥤":/pompa|water|mesin cuci/i.test(n)?"💧":/setrika|hair/i.test(n)?"♨️":/TV|layar|proyektor/i.test(n)?"📺":/laptop|komputer|router|mixer/i.test(n)?"💻":/lampu|moving|par/i.test(n)?"💡":/sound/i.test(n)?"🔊":"🔌"}
 function saran(){const A=H.diterima.concat(H.ditolak),K=[450,900,1300,2200,3500,4400,5500],a=K.find(k=>C.rancang(A,k,true).ditolak.length===0),b=K.find(k=>{const R=C.rancang(A,k,true);return R.ditolak.length===0&&R.jumlahSesi===1}),m=A.reduce((x,y)=>y.puncak>x.puncak?y:x,A[0]);
 return'<div class="cd"><b>Perlu naik daya?</b><br>'+(H.ditolak.length?"Dengan "+H.kapasitas+" VA ada "+H.ditolak.length+" alat yang tidak bisa dinyalakan. ":"")+"Alat paling berat saat start: <b>"+esc(m.nama)+"</b> ("+f(m.puncak)+" VA). "+(a?"Daya terkecil agar semua alat bisa dinyalakan: <b>"+a+" VA</b>. ":"Ada alat yang melebihi 5500 VA, pertimbangkan alat lain. ")+(b?(b===a?"Pada daya itu semuanya bahkan bisa menyala bersamaan.":"Agar semuanya bisa menyala bersamaan tanpa jadwal: <b>"+b+" VA</b>."):"Menyala bersamaan butuh lebih dari 5500 VA.")+" <small>Biaya dan prosedur naik daya cek langsung ke PLN.</small></div>"}
 const sl=ms=>new Promise(r=>setTimeout(r,ms)),SR=C.rancang([["Pompa air",250,1,.8,2],["Setrika",350,0,1,1],["Kulkas",100,1,.8,2],["Kipas angin",50,1,.8,2],["Rice cooker",300,0,1,1],["TV LED",80,0,.9,1],["Lampu total",60,0,1,1]].map(a=>({nama:a[0],watt:a[1],motor:!!a[2],cosPhi:a[3],faktor:a[4]})),900,true),chip={};let run=0;
@@ -397,10 +389,13 @@ $("sb").onclick=async()=>{const id=++run;rs();
 for(const[i,s]of SR.sesi.entries()){let pf=0;for(const l of s.langkah){if(id!==run)return;$("sm").textContent="Sesi "+(i+1)+": nyalakan "+l.alat.nama;chip[l.alat.nama].classList.add("on");sv(l.saatStart);await sl(500);pf+=l.alat.normal;sv(pf);await sl(500)}
 if(id!==run)return;$("sm").textContent="Sesi "+(i+1)+" selesai. Matikan semuanya sebelum sesi berikutnya.";await sl(1000);Object.values(chip).forEach(c=>c.classList.remove("on"));sv(0);await sl(400)}
 if(id===run)$("sm").innerHTML='<b style="color:var(--ok)">Aman!</b> Semua alat menyala dalam '+SR.jumlahSesi+" sesi dan MCB tidak pernah turun."};
-function jam(n){return/kulkas|freezer/i.test(n)?8:/router/i.test(n)?24:/\bAC\b/i.test(n)?6:/kipas/i.test(n)?8:/lampu/i.test(n)?6:/TV|laptop|komputer/i.test(n)?5:/rice|dispenser/i.test(n)?2:/pompa/i.test(n)?1:/setrika|mesin cuci|hair|blender|teko|microwave|water/i.test(n)?.5:3}
+function jam(n){return/kulkas|freezer/i.test(n)?8:/router/i.test(n)?24:/AC/i.test(n)?6:/kipas/i.test(n)?8:/lampu/i.test(n)?6:/TV|laptop|komputer/i.test(n)?5:/rice|dispenser/i.test(n)?2:/pompa/i.test(n)?1:/setrika|mesin cuci|hair|blender|teko|microwave|water/i.test(n)?.5:3}
 function kumpul(){const L=[];box.querySelectorAll(".r").forEach(r=>{if(!r.querySelector(".k").checked)return;const n=r.querySelector(".n").textContent,q=Math.max(1,Math.floor(+r.querySelector(".q").value||1));
 for(let i=1;i<=q;i++)L.push({nama:q>1?n+" #"+i:n,watt:+r.querySelector(".w").value,motor:r.dataset.m==="1",cosPhi:+r.dataset.c,faktor:+r.dataset.f,jam:+r.querySelector(".j").value||0})});return L}
-function wa(){const t="SETRUM – "+H.kapasitas+" VA: "+H.jumlahSesi+" sesi, "+H.ditolak.length+" alat ditolak.\n"+H.sesi.map((s,i)=>"Sesi "+(i+1)+": "+s.langkah.map(l=>l.alat.nama).join(" → ")).join("\n")+"\nCoba sendiri: "+location.href.split("#")[0];open("https://wa.me/?text="+encodeURIComponent(t))}
+function wa(){const t="SETRUM – "+H.kapasitas+" VA: "+H.jumlahSesi+" sesi, "+H.ditolak.length+" alat ditolak.
+"+H.sesi.map((s,i)=>"Sesi "+(i+1)+": "+s.langkah.map(l=>l.alat.nama).join(" → ")).join("
+")+"
+Coba sendiri: "+location.href.split("#")[0];open("https://wa.me/?text="+encodeURIComponent(t))}
 const TF={450:415,900:1352,1300:1444.7,2200:1444.7,3500:1699.53,4400:1699.53,5500:1699.53},tfi=()=>{$("tf").value=TF[$("cap").value]};$("cap").addEventListener("change",tfi);tfi();
 document.querySelectorAll("a[data-g]").forEach(a=>a.addEventListener("click",()=>setTimeout(()=>{tab(a.dataset.g==="g-muat"?"muat":"tagihan");scrollTo(0,0)},150)));
 $("mps").innerHTML=P.map((p,i)=>'<option value="'+i+'">'+esc(p[1])+"</option>").join("");
@@ -420,12 +415,12 @@ const ZS=[5,7.5,10,15,20,25,30,40,50,60,80,100,125,150],z=ZS.find(s=>tl?C.cekWak
 A.slice().sort((x,y)=>y.normal-x.normal).forEach(a=>{F[F.indexOf(Math.min(...F))]+=a.normal});const mx=Math.max(...F);
 $("egh").innerHTML="<p>Beban normal "+(tl?"tertinggi menurut linimasa terjawal":"jika semua menyala bersamaan")+": <b>"+f(need)+" VA</b>. "+(z?"Genset terkecil dari ukuran umum yang cukup: <b>"+z+" kVA</b> (batas aman 80%, lonjakan start ikut diperiksa).":"Lebih dari 150 kVA: bagi ke beberapa genset.")+"</p><h3>Pembagian fasa R, S, T (alat satu fasa)</h3>"+F.map((v,i)=>"<div>"+"RST"[i]+" – "+f(v)+' VA<div class="bar"><i style="width:'+(mx?v/mx*100:0)+'%;background:var(--blue)"></i></div></div>').join("")+"<small>Selisih fasa terbesar dan terkecil: "+f(mx-Math.min(...F))+" VA. Ini perkiraan awal; pembagian nyata dan ukuran genset diputuskan bersama instalatir atau penyedia genset.</small>"};
 const nol=m=>{$("xh").innerHTML='<p class="bad">'+m+"</p>"};
-function rut(n,j){const M=Math.max,r=[[/kulkas|freezer|router/i,0,1440,0],[/pompa/i,330,60,540],[/rice/i,360,60,480],[/setrika/i,390,45,480],[/mesin cuci/i,480,60,660],[/microwave|teko|dispenser/i,420,30,540],[/blender|hair/i,420,20,540],[/water/i,330,30,420],[/\bAC\b/i,1260,M(30,j*60),1320],[/TV|komputer|laptop/i,1140,M(60,j*60),1200],[/lampu/i,1080,M(60,j*60),1140],[/kipas/i,1200,M(60,j*60),1260]],x=r.find(a=>a[0].test(n))||[0,720,M(30,j*60),960];return{mulai:x[1],durasi:x[2],akhirMulai:x[3]}}
+function rut(n,j){const M=Math.max,r=[[/kulkas|freezer|router/i,0,1440,0],[/pompa/i,330,60,540],[/rice/i,360,60,480],[/setrika/i,390,45,480],[/mesin cuci/i,480,60,660],[/microwave|teko|dispenser/i,420,30,540],[/blender|hair/i,420,20,540],[/water/i,330,30,420],[/AC/i,1260,M(30,j*60),1320],[/TV|komputer|laptop/i,1140,M(60,j*60),1200],[/lampu/i,1080,M(60,j*60),1140],[/kipas/i,1200,M(60,j*60),1260]],x=r.find(a=>a[0].test(n))||[0,720,M(30,j*60),960];return{mulai:x[1],durasi:x[2],akhirMulai:x[3]}}
 $("hr").onclick=()=>{const L=kumpul(),b=$("cap").value*.8;if(!L.length)return nol("Centang alat dulu.");
 const R=C.jadwalWaktu(L.map(a=>Object.assign(a,rut(a.nama,a.jam))),b,5),n=R.gagal.length+R.ditolak.length+R.pelanggaran.length;
 $("xh").innerHTML='<div class="cd"><span class="stp'+(n?' no">Perlu dicek':'">Aman!')+"</span><b>Jadwal harian</b> – batas aman "+f(b)+" VA, beban tertinggi "+f(R.puncakTetap)+" VA"+lg(R,b)+"<small>Jam pemakaian adalah kebiasaan umum yang bisa digeser; merah muda = digeser agar aman. Geser bagan ke samping bila terpotong.</small>"+ls(R.gagal,"Tidak ada jam aman:",a=>esc(a.nama))+ls(R.ditolak,"Terlalu berat saat start:",a=>esc(a.nama))+"</div>"};
 $("inv").onclick=()=>{const L=kumpul(),cap=+$("cap").value;if(!L.length)return nol("Centang alat dulu.");
-const M=L.map(a=>/kulkas|freezer|\bAC\b/i.test(a.nama)?Object.assign({},a,{faktor:Math.min(a.faktor,1.5),cosPhi:Math.max(a.cosPhi,.9)}):a),A=C.rancang(L,cap,true),B=C.rancang(M,cap,true);
+const M=L.map(a=>/kulkas|freezer|AC/i.test(a.nama)?Object.assign({},a,{faktor:Math.min(a.faktor,1.5),cosPhi:Math.max(a.cosPhi,.9)}):a),A=C.rancang(L,cap,true),B=C.rancang(M,cap,true);
 $("xh").innerHTML='<div class="cd">Sekarang: '+A.jumlahSesi+" sesi, "+A.ditolak.length+" ditolak. Jika AC, kulkas, dan freezer berteknologi inverter (asumsi lonjakan 1,5× dan cos φ 0,9): <b>"+B.jumlahSesi+" sesi, "+B.ditolak.length+" ditolak</b>.<br><small>Asumsi perkiraan; verifikasi dengan pengukuran alat yang akan dibeli.</small></div>"};
 $("sv1").onclick=()=>{try{localStorage.setItem("setrum",JSON.stringify({cap:$("cap").value,mt:$("mt").value,rows:[...box.querySelectorAll(".r")].map(r=>[r.querySelector(".n").textContent,r.querySelector(".k").checked,r.querySelector(".w").value,r.querySelector(".q").value,r.querySelector(".j").value,r.dataset.m,r.dataset.c,r.dataset.f])}));$("xh").innerHTML="<p>Skenario tersimpan di browser ini.</p>"}catch(e){nol("Browser tidak mengizinkan penyimpanan.")}};
 $("ld").onclick=()=>{try{const s=JSON.parse(localStorage.getItem("setrum"));if(!s)throw 0;$("cap").value=s.cap;if(s.mt!=null)$("mt").value=s.mt;s.rows.forEach(a=>{const r=[...box.querySelectorAll(".r")].find(x=>x.querySelector(".n").textContent===a[0])||baris("Alat saya",a[0],a[2],+a[5],+a[6],+a[7]);r.querySelector(".k").checked=a[1];r.querySelector(".w").value=a[2];r.querySelector(".q").value=a[3];r.querySelector(".j").value=a[4]});ukur();tfi();$("xh").innerHTML="<p>Skenario dimuat.</p>"}catch(e){nol("Belum ada skenario tersimpan.")}};
@@ -433,7 +428,7 @@ $("kt").onclick=()=>{if(!H)return nol("Buat jadwal dulu.");const c=document.crea
 x.font="900 54px Arial";x.fillText("SETRUM",60,110);x.font="bold 34px Arial";x.fillText(H.kapasitas+" VA: "+(H.ditolak.length?"Perlu dicek":"Aman!"),60,175);x.font="26px Arial";x.fillText(H.jumlahSesi+" sesi, "+H.ditolak.length+" alat ditolak",60,225);
 H.sesi.slice(0,4).forEach((s,i)=>x.fillText("Sesi "+(i+1)+": "+s.langkah.map(l=>l.alat.nama).join(" > ").slice(0,50),60,285+i*38));x.font="20px Arial";x.fillText("Dibuat dengan SETRUM",60,430);
 const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="kartu_setrum.png";a.click()};
-const DG={a:"Kemungkinan lonjakan start alat itu (motor atau kompresor) melebihi batas. Nyalakan sendirian tanpa alat lain, cek apakah alat itu ditolak di SETRUM, dan pertimbangkan naik daya atau alat berteknologi inverter.",b:"Kemungkinan beban total melebihi batas. Pakai Buat jadwal untuk membagi alat ke beberapa sesi dan matikan alat pemanas yang tidak perlu.",c:"Bisa jadi MCB melemah atau ada gangguan, bukan sekadar kelebihan beban. Jangan mengganti MCB dengan rating lebih besar. Panggil teknisi listrik.",d:"Waspada: ini bisa tanda korsleting. Cabut semua alat dan jangan menaikkan MCB berulang kali. Jika masih turun setelah semua alat dicabut, segera hubungi teknisi listrik atau PLN."};
+const DG={a:"Kemungkinan lonjakan start alat itu (motor atau kompresor) melebihi batas. Nyalakan sendirian tanpa alat lain, cek apakah alat itu ditolak di SETRUM, dan pertimbangkan naik daya atau alat berteknologi inverter.",b:"Kemungkinan beban total melebihi batas. Pakai Buat jadwal untuk membagi alat ke beberapa sesi dan matikan alat pemanas yang tidak perlu.",c:"Bisa jadi MCB melebihi kapasitas atau ada gangguan, bukan sekadar kelebihan beban. Jangan mengganti MCB dengan rating lebih besar. Panggil teknisi listrik.",d:"Waspada: ini bisa tanda korsleting. Cabut semua alat dan jangan menaikkan MCB berulang kali. Jika masih turun setelah semua alat dicabut, segera hubungi teknisi listrik atau PLN."};
 $("dgo").onclick=()=>{const v=$("d1").value;$("dh").innerHTML='<p'+(v>"b"?' class="bad"':"")+">"+DG[v]+"<br><small>Ini panduan umum, bukan diagnosa. Gangguan listrik sebaiknya diperiksa teknisi berwenang.</small></p>"};
 $("edg").onclick=()=>{const n=PN.length,w=620/n,h=70+Math.min(Math.max(1,...PN.map((p,i)=>AL.filter(a=>a.p===i).length)),10)*12;
 let s='<svg class="tl-s" viewBox="0 0 640 '+(h+80)+'" role="img"><rect x="220" y="6" width="200" height="34" rx="8" fill="var(--volt)" stroke="var(--bd)" stroke-width="2.5"/><text x="320" y="27" text-anchor="middle" style="fill:#1b1464;font-weight:bold">Sumber '+(+$("esu").value||0)+' kVA</text><line x1="320" y1="40" x2="320" y2="60" stroke="var(--bd)" stroke-width="2"/><line x1="'+(10+w/2)+'" y1="60" x2="'+(10+w*(n-.5))+'" y2="60" stroke="var(--bd)" stroke-width="2"/>';
