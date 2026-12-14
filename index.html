@@ -51,7 +51,7 @@ table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:2px solid va
 <b id="mt">0,0 VA</b><small id="mk"></small><p id="mm"></p></div></section><div class="tabs"><button class="s" data-p="jadwal">Jadwal</button><button class="s" data-p="muat">Muat nggak?</button><button class="s" data-p="tagihan">Tagihan</button><button class="s" data-p="bantu">Alat bantu</button><button class="s" data-p="mcb">MCB turun?</button></div><div class="tp" data-p="jadwal"><p class="how"><b>Mulai di sini:</b> pilih daya langganan, centang alat yang kamu punya (atau pakai paket cepat), lalu klik Buat jadwal.</p><div class="cd"><b>Paket cepat:</b><div class="pk" id="pk"></div></div>
 <div class="cd"><label>Daya langganan (lihat di meteran atau token listrik):
 <select id="cap"><option>450</option><option selected>900</option><option>1300</option><option>2200</option><option>3500</option><option>4400</option><option>5500</option></select> VA</label>
-<label style="margin-left:12px">Metode: <select id="mt"><option value="1">Terbaik (FFD)</option><option value="0">Urutan input (FF)</option></select></label></div>
+<label style="margin-left:12px">Metode: <select id="metode"><option value="1">Terbaik (FFD)</option><option value="0">Urutan input (FF)</option></select></label></div>
 <h2>1. Pilih alat</h2><div id="alat"></div>
 <div class="cd"><b>Alat lain:</b> <input id="cn" placeholder="Nama alat"> <input id="cw" type="number" min="1" placeholder="Watt">
 <select id="cj"><option value="r">Pemanas / tanpa motor</option><option value="e">Elektronik</option><option value="m">Motor / kompresor</option></select> <button class="s" id="ct">Tambah</button></div>
@@ -309,7 +309,7 @@ box.querySelectorAll(".r").forEach(r=>{if(!r.querySelector(".k").checked)return;
 q=Math.max(1,Math.min(20,Math.floor(+r.querySelector(".q").value||1)));if(!(w>=.1))return bad="Daya "+n+" tidak valid.";
 for(let i=1;i<=q;i++)L.push({nama:q>1?n+" #"+i:n,watt:w,motor:r.dataset.m==="1",cosPhi:+r.dataset.c,faktor:+r.dataset.f})});
 if(bad||!L.length){$("hasil").innerHTML='<p class="bad">'+(bad||"Pilih minimal satu alat.")+"</p>";return}
-H=C.rancang(L,cap,$("mt").value==="1");tampil()};
+H=C.rancang(L,cap,$("metode").value==="1");tampil()};
 function tampil(){let h='<h2>2. Jadwal</h2><div class="cd"><span class="stp'+(H.ditolak.length?' no">Ada yang ditolak':'">Aman!')+'</span>Batas aman <b>'+f(H.batas)+" VA</b> (80% dari "+H.kapasitas+" VA). Jumlah sesi: <b>"+H.jumlahSesi+"</b> (batas bawah teoretis "+H.batasBawah+").<br><small>Warna bar: hijau santai, kuning waspada, merah mendekati batas (masih di bawah batas).</small></div>";
 H.sesi.forEach((s,i)=>{h+='<div class="cd"><b>Sesi '+(i+1)+"</b> – beban normal "+f(s.bebanNormal)+" VA ("+f(s.persen)+'% dari batas)<div class="bar"><i style="width:'+Math.min(100,s.persen)+'%;background:'+(s.persen<70?"var(--ok)":s.persen<90?"var(--volt)":"var(--alarm)")+'"></i></div><ol>';
 s.langkah.forEach(l=>{h+="<li>"+ico(l.alat.nama)+" Nyalakan <b>"+esc(l.alat.nama)+"</b> <small>(saat start total "+f(l.saatStart)+" VA)</small></li>"});
@@ -344,7 +344,7 @@ const ad=(i,q,p)=>{const e=EP[i];AL.push({n:e[0],w:e[1],m:!!e[2],c:e[3],f:e[4],q
 opt=(a,s)=>a.map((x,i)=>'<option value="'+i+'"'+(i===s?" selected":"")+">"+esc(x)+"</option>").join("");
 function eR(){const ps=PN.map(p=>p.n);$("epn").innerHTML=PN.map((p,i)=>'<div class="r" data-i="'+i+'"><input class="pn" value="'+esc(p.n)+'"> <input class="pc" type="number" min="100" value="'+p.c+'"> VA <button class="s x">Hapus</button></div>').join("");
 $("epp").innerHTML=opt(ps,0);$("eps").innerHTML=opt(EP.map(x=>x[0]),0);
-$("eal").innerHTML=AL.map((a,i)=>'<div class="r" data-i="'+i+'"><label>'+esc(a.n)+'</label><input class="w" type="number" min="1" value="'+a.w+'"> W <input class="q" type="number" min="1" max="50" value="'+a.q+'"> unit <select class="p">'+opt(ps,a.p)+'</select><span class="lm"> Mulai <input type="time" class="tm" value="'+hm(a.t)+'"> durasi <input class="dr" type="number" step=".5" min=".5" value="'+a.d/60+'"> jam, boleh mundur sampai <input type="time" class="xm" value="'+(a.x?hm(a.x):"")+'"></span><button class="s x">Hapus</button></div>').join("")||"<small>Belum ada alat. Pilih dari daftar atau pakai template.</small>"}
+$("eal").innerHTML=AL.map((a,i)=>'<div class="r" data-i="'+i+'"><label>'+esc(a.n)+'</label><input class="w" type="number" min="1" value="'+a.w+'"> W <input class="q" type="number" min="1" max="50" value="'+a.q+'"> unit <select class="p">'+opt(ps,a.p)+'</select><span class="lm"> Mulai <input type="time" class="tm" value="'+hm(a.t)+'"> durasi <input type="number" step=".5" min=".5" value="'+a.d/60+'"> jam, boleh mundur sampai <input type="time" class="xm" value="'+(a.x?hm(a.x):"")+'"></span><button class="s x">Hapus</button></div>').join("")||"<small>Belum ada alat. Pilih dari daftar atau pakai template.</small>"}
 $("epn").oninput=e=>{const i=ri(e);if(i<0)return;if(e.target.className==="pn")PN[i].n=e.target.value;else PN[i].c=+e.target.value};
 $("epn").onchange=e=>{if(e.target.className==="pn")eR()};
 $("epn").onclick=e=>{const i=ri(e);if(i<0||!e.target.classList.contains("x")||PN.length<2)return;PN.splice(i,1);AL.forEach(a=>{if(a.p===i)a.p=0;else if(a.p>i)a.p--});eR()};
@@ -444,7 +444,7 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab(b.datase
 var TD=null,TO=[],TT=0;
 const uOk=(a,b)=>{let x=0;for(const e of a){if(x+e.puncak>b+1e-9)return false;x+=e.normal}return true},mk=(n,w,m,c,k)=>C.buatAlat({nama:n,watt:w,motor:!!m,cosPhi:c,faktor:k});
 function tbaru(){let A,b,ok=false;for(let k=0;k<500&&!ok;k++){b=(Math.random()<.5?900:1300)*.8;A=P.slice().sort(()=>Math.random()-.5).slice(0,5).map(p=>mk(p[1],p[2],p[3],p[4],p[5]));
-ok=A.every(a=>a.puncak<=b)&&C.sesiLayak(A,b).layak&&!uOk(A.slice().sort((x,y)=>x.puncak-x.normal-(y.puncak-y.normal)),b)}
+ok=A.every(a=>a.puncak<=b)&&C.sesiLayak(A,b).layak&&!uOk(A.slice().sort((x,y)=>x.puncak-x.normal-(y.puncak-x.normal)),b)}
 if(!ok){b=720;A=[mk("Kipas angin",50,1,.8,2),mk("Setrika",350,0,1,1),mk("Rice cooker",300,0,1,1)]}TD={A:A,b:b,cap:b/.8};TT=0;tulang()}
 function tulang(){TO=[];TT++;tdial(0);$("tq").innerHTML="Percobaan<br><b>"+TT+"</b>";$("tm").textContent="Daya "+TD.cap+" VA, batas aman "+f(TD.b)+" VA. Ketuk alat untuk menyalakannya.";$("tc").innerHTML="";
 TD.A.forEach(a=>{const c=document.createElement("button");c.className="s";c.textContent=ico(a.nama)+" "+a.nama+" · normal "+f(a.normal)+" · start "+f(a.puncak);c.onclick=()=>tnyala(a,c);$("tc").appendChild(c)})}
