@@ -184,8 +184,7 @@ table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:2px solid va
   }
 
   function csvSel(s) {
-    return /[,"
-]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    return /[,"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
   function toCSV(hasil) {
     const f1 = (v) => v.toFixed(1);
@@ -213,9 +212,7 @@ table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:2px solid va
         ].join(",")
       );
     });
-    return baris.join("
-") + "
-";
+    return baris.join("\n") + "\n";
   }
 
   function cekWaktu(P, batas) {
@@ -375,7 +372,7 @@ h+='<div class="cd"><span class="stp'+(n?' no">Perlu dicek':'">Aman!')+"</span><
 ls(R.gagal,"Tidak ada jam yang aman:",a=>esc(a.nama))+ls(R.ditolak,"Lonjakan melebihi batas panel:",a=>esc(a.nama)+" ("+f(a.puncak)+" VA)")+ls(R.pelanggaran,"Lonjakan start melebihi batas:",x=>esc(x.alat.nama)+" pukul "+hm(x.saat))+"</div>"});
 const lim=sb*.8,mx=Math.max(0,...C.profil(all).map(p=>p.beban)),ok=!bad&&mx<=lim;
 $("ehas").innerHTML='<h2>4. Linimasa acara</h2><div class="cd"><span class="stp'+(ok?'">Aman!':' no">Perlu dicek')+"</span>Sumber "+f(sb/1000)+" kVA (batas aman "+f(lim)+" VA). Beban normal gabungan semua panel tertinggi: <b>"+f(mx)+" VA</b> ("+Math.round(mx/lim*100)+"% dari batas)."+(mx>lim?' <span class="bad">Melebihi sumber: butuh minimal '+f(Math.ceil(mx/.8/100)/10)+" kVA atau geser jadwal.</span>":"")+"<br><small>Lonjakan antar panel belum dimodelkan: nyalakan panel yang jamnya bersamaan satu per satu.</small></div>"+h;$("ehas").scrollIntoView({behavior:"smooth"})}
-function ico(n){return/kulkas|freezer/i.test(n)?"🧊":/AC|kipas/i.test(n)?"🌬️":/rice|dispenser|teko|microwave|popcorn|waffle/i.test(n)?"🍳":/blender|es serut/i.test(n)?"🥤":/pompa|water|mesin cuci/i.test(n)?"💧":/setrika|hair/i.test(n)?"♨️":/TV|layar|proyektor/i.test(n)?"📺":/laptop|komputer|router|mixer/i.test(n)?"💻":/lampu|moving|par/i.test(n)?"💡":/sound/i.test(n)?"🔊":"🔌"}
+function ico(n){return/kulkas|freezer/i.test(n)?"🧊":/\bAC\b|kipas/i.test(n)?"🌬️":/rice|dispenser|teko|microwave|popcorn|waffle/i.test(n)?"🍳":/blender|es serut/i.test(n)?"🥤":/pompa|water|mesin cuci/i.test(n)?"💧":/setrika|hair/i.test(n)?"♨️":/TV|layar|proyektor/i.test(n)?"📺":/laptop|komputer|router|mixer/i.test(n)?"💻":/lampu|moving|par/i.test(n)?"💡":/sound/i.test(n)?"🔊":"🔌"}
 function saran(){const A=H.diterima.concat(H.ditolak),K=[450,900,1300,2200,3500,4400,5500],a=K.find(k=>C.rancang(A,k,true).ditolak.length===0),b=K.find(k=>{const R=C.rancang(A,k,true);return R.ditolak.length===0&&R.jumlahSesi===1}),m=A.reduce((x,y)=>y.puncak>x.puncak?y:x,A[0]);
 return'<div class="cd"><b>Perlu naik daya?</b><br>'+(H.ditolak.length?"Dengan "+H.kapasitas+" VA ada "+H.ditolak.length+" alat yang tidak bisa dinyalakan. ":"")+"Alat paling berat saat start: <b>"+esc(m.nama)+"</b> ("+f(m.puncak)+" VA). "+(a?"Daya terkecil agar semua alat bisa dinyalakan: <b>"+a+" VA</b>. ":"Ada alat yang melebihi 5500 VA, pertimbangkan alat lain. ")+(b?(b===a?"Pada daya itu semuanya bahkan bisa menyala bersamaan.":"Agar semuanya bisa menyala bersamaan tanpa jadwal: <b>"+b+" VA</b>."):"Menyala bersamaan butuh lebih dari 5500 VA.")+" <small>Biaya dan prosedur naik daya cek langsung ke PLN.</small></div>"}
 const sl=ms=>new Promise(r=>setTimeout(r,ms)),SR=C.rancang([["Pompa air",250,1,.8,2],["Setrika",350,0,1,1],["Kulkas",100,1,.8,2],["Kipas angin",50,1,.8,2],["Rice cooker",300,0,1,1],["TV LED",80,0,.9,1],["Lampu total",60,0,1,1]].map(a=>({nama:a[0],watt:a[1],motor:!!a[2],cosPhi:a[3],faktor:a[4]})),900,true),chip={};let run=0;
@@ -389,13 +386,10 @@ $("sb").onclick=async()=>{const id=++run;rs();
 for(const[i,s]of SR.sesi.entries()){let pf=0;for(const l of s.langkah){if(id!==run)return;$("sm").textContent="Sesi "+(i+1)+": nyalakan "+l.alat.nama;chip[l.alat.nama].classList.add("on");sv(l.saatStart);await sl(500);pf+=l.alat.normal;sv(pf);await sl(500)}
 if(id!==run)return;$("sm").textContent="Sesi "+(i+1)+" selesai. Matikan semuanya sebelum sesi berikutnya.";await sl(1000);Object.values(chip).forEach(c=>c.classList.remove("on"));sv(0);await sl(400)}
 if(id===run)$("sm").innerHTML='<b style="color:var(--ok)">Aman!</b> Semua alat menyala dalam '+SR.jumlahSesi+" sesi dan MCB tidak pernah turun."};
-function jam(n){return/kulkas|freezer/i.test(n)?8:/router/i.test(n)?24:/AC/i.test(n)?6:/kipas/i.test(n)?8:/lampu/i.test(n)?6:/TV|laptop|komputer/i.test(n)?5:/rice|dispenser/i.test(n)?2:/pompa/i.test(n)?1:/setrika|mesin cuci|hair|blender|teko|microwave|water/i.test(n)?.5:3}
+function jam(n){return/kulkas|freezer/i.test(n)?8:/router/i.test(n)?24:/\bAC\b/i.test(n)?6:/kipas/i.test(n)?8:/lampu/i.test(n)?6:/TV|laptop|komputer/i.test(n)?5:/rice|dispenser/i.test(n)?2:/pompa/i.test(n)?1:/setrika|mesin cuci|hair|blender|teko|microwave|water/i.test(n)?.5:3}
 function kumpul(){const L=[];box.querySelectorAll(".r").forEach(r=>{if(!r.querySelector(".k").checked)return;const n=r.querySelector(".n").textContent,q=Math.max(1,Math.floor(+r.querySelector(".q").value||1));
 for(let i=1;i<=q;i++)L.push({nama:q>1?n+" #"+i:n,watt:+r.querySelector(".w").value,motor:r.dataset.m==="1",cosPhi:+r.dataset.c,faktor:+r.dataset.f,jam:+r.querySelector(".j").value||0})});return L}
-function wa(){const t="SETRUM – "+H.kapasitas+" VA: "+H.jumlahSesi+" sesi, "+H.ditolak.length+" alat ditolak.
-"+H.sesi.map((s,i)=>"Sesi "+(i+1)+": "+s.langkah.map(l=>l.alat.nama).join(" → ")).join("
-")+"
-Coba sendiri: "+location.href.split("#")[0];open("https://wa.me/?text="+encodeURIComponent(t))}
+function wa(){const t="SETRUM – "+H.kapasitas+" VA: "+H.jumlahSesi+" sesi, "+H.ditolak.length+" alat ditolak.\n"+H.sesi.map((s,i)=>"Sesi "+(i+1)+": "+s.langkah.map(l=>l.alat.nama).join(" → ")).join("\n")+"\nCoba sendiri: "+location.href.split("#")[0];open("https://wa.me/?text="+encodeURIComponent(t))}
 const TF={450:415,900:1352,1300:1444.7,2200:1444.7,3500:1699.53,4400:1699.53,5500:1699.53},tfi=()=>{$("tf").value=TF[$("cap").value]};$("cap").addEventListener("change",tfi);tfi();
 document.querySelectorAll("a[data-g]").forEach(a=>a.addEventListener("click",()=>setTimeout(()=>{tab(a.dataset.g==="g-muat"?"muat":"tagihan");scrollTo(0,0)},150)));
 $("mps").innerHTML=P.map((p,i)=>'<option value="'+i+'">'+esc(p[1])+"</option>").join("");
@@ -415,12 +409,12 @@ const ZS=[5,7.5,10,15,20,25,30,40,50,60,80,100,125,150],z=ZS.find(s=>tl?C.cekWak
 A.slice().sort((x,y)=>y.normal-x.normal).forEach(a=>{F[F.indexOf(Math.min(...F))]+=a.normal});const mx=Math.max(...F);
 $("egh").innerHTML="<p>Beban normal "+(tl?"tertinggi menurut linimasa terjawal":"jika semua menyala bersamaan")+": <b>"+f(need)+" VA</b>. "+(z?"Genset terkecil dari ukuran umum yang cukup: <b>"+z+" kVA</b> (batas aman 80%, lonjakan start ikut diperiksa).":"Lebih dari 150 kVA: bagi ke beberapa genset.")+"</p><h3>Pembagian fasa R, S, T (alat satu fasa)</h3>"+F.map((v,i)=>"<div>"+"RST"[i]+" – "+f(v)+' VA<div class="bar"><i style="width:'+(mx?v/mx*100:0)+'%;background:var(--blue)"></i></div></div>').join("")+"<small>Selisih fasa terbesar dan terkecil: "+f(mx-Math.min(...F))+" VA. Ini perkiraan awal; pembagian nyata dan ukuran genset diputuskan bersama instalatir atau penyedia genset.</small>"};
 const nol=m=>{$("xh").innerHTML='<p class="bad">'+m+"</p>"};
-function rut(n,j){const M=Math.max,r=[[/kulkas|freezer|router/i,0,1440,0],[/pompa/i,330,60,540],[/rice/i,360,60,480],[/setrika/i,390,45,480],[/mesin cuci/i,480,60,660],[/microwave|teko|dispenser/i,420,30,540],[/blender|hair/i,420,20,540],[/water/i,330,30,420],[/AC/i,1260,M(30,j*60),1320],[/TV|komputer|laptop/i,1140,M(60,j*60),1200],[/lampu/i,1080,M(60,j*60),1140],[/kipas/i,1200,M(60,j*60),1260]],x=r.find(a=>a[0].test(n))||[0,720,M(30,j*60),960];return{mulai:x[1],durasi:x[2],akhirMulai:x[3]}}
+function rut(n,j){const M=Math.max,r=[[/kulkas|freezer|router/i,0,1440,0],[/pompa/i,330,60,540],[/rice/i,360,60,480],[/setrika/i,390,45,480],[/mesin cuci/i,480,60,660],[/microwave|teko|dispenser/i,420,30,540],[/blender|hair/i,420,20,540],[/water/i,330,30,420],[/\bAC\b/i,1260,M(30,j*60),1320],[/TV|komputer|laptop/i,1140,M(60,j*60),1200],[/lampu/i,1080,M(60,j*60),1140],[/kipas/i,1200,M(60,j*60),1260]],x=r.find(a=>a[0].test(n))||[0,720,M(30,j*60),960];return{mulai:x[1],durasi:x[2],akhirMulai:x[3]}}
 $("hr").onclick=()=>{const L=kumpul(),b=$("cap").value*.8;if(!L.length)return nol("Centang alat dulu.");
 const R=C.jadwalWaktu(L.map(a=>Object.assign(a,rut(a.nama,a.jam))),b,5),n=R.gagal.length+R.ditolak.length+R.pelanggaran.length;
 $("xh").innerHTML='<div class="cd"><span class="stp'+(n?' no">Perlu dicek':'">Aman!')+"</span><b>Jadwal harian</b> – batas aman "+f(b)+" VA, beban tertinggi "+f(R.puncakTetap)+" VA"+lg(R,b)+"<small>Jam pemakaian adalah kebiasaan umum yang bisa digeser; merah muda = digeser agar aman. Geser bagan ke samping bila terpotong.</small>"+ls(R.gagal,"Tidak ada jam aman:",a=>esc(a.nama))+ls(R.ditolak,"Terlalu berat saat start:",a=>esc(a.nama))+"</div>"};
 $("inv").onclick=()=>{const L=kumpul(),cap=+$("cap").value;if(!L.length)return nol("Centang alat dulu.");
-const M=L.map(a=>/kulkas|freezer|AC/i.test(a.nama)?Object.assign({},a,{faktor:Math.min(a.faktor,1.5),cosPhi:Math.max(a.cosPhi,.9)}):a),A=C.rancang(L,cap,true),B=C.rancang(M,cap,true);
+const M=L.map(a=>/kulkas|freezer|\bAC\b/i.test(a.nama)?Object.assign({},a,{faktor:Math.min(a.faktor,1.5),cosPhi:Math.max(a.cosPhi,.9)}):a),A=C.rancang(L,cap,true),B=C.rancang(M,cap,true);
 $("xh").innerHTML='<div class="cd">Sekarang: '+A.jumlahSesi+" sesi, "+A.ditolak.length+" ditolak. Jika AC, kulkas, dan freezer berteknologi inverter (asumsi lonjakan 1,5× dan cos φ 0,9): <b>"+B.jumlahSesi+" sesi, "+B.ditolak.length+" ditolak</b>.<br><small>Asumsi perkiraan; verifikasi dengan pengukuran alat yang akan dibeli.</small></div>"};
 $("sv1").onclick=()=>{try{localStorage.setItem("setrum",JSON.stringify({cap:$("cap").value,mt:$("mt").value,rows:[...box.querySelectorAll(".r")].map(r=>[r.querySelector(".n").textContent,r.querySelector(".k").checked,r.querySelector(".w").value,r.querySelector(".q").value,r.querySelector(".j").value,r.dataset.m,r.dataset.c,r.dataset.f])}));$("xh").innerHTML="<p>Skenario tersimpan di browser ini.</p>"}catch(e){nol("Browser tidak mengizinkan penyimpanan.")}};
 $("ld").onclick=()=>{try{const s=JSON.parse(localStorage.getItem("setrum"));if(!s)throw 0;$("cap").value=s.cap;if(s.mt!=null)$("mt").value=s.mt;s.rows.forEach(a=>{const r=[...box.querySelectorAll(".r")].find(x=>x.querySelector(".n").textContent===a[0])||baris("Alat saya",a[0],a[2],+a[5],+a[6],+a[7]);r.querySelector(".k").checked=a[1];r.querySelector(".w").value=a[2];r.querySelector(".q").value=a[3];r.querySelector(".j").value=a[4]});ukur();tfi();$("xh").innerHTML="<p>Skenario dimuat.</p>"}catch(e){nol("Belum ada skenario tersimpan.")}};
