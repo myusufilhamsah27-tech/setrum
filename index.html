@@ -403,7 +403,7 @@ function kumpul(){const L=[];box.querySelectorAll(".r").forEach(r=>{if(!r.queryS
 for(let i=1;i<=q;i++)L.push({nama:q>1?n+" #"+i:n,watt:+r.querySelector(".w").value,motor:r.dataset.m==="1",cosPhi:+r.dataset.c,faktor:+r.dataset.f,jam:+r.querySelector(".j").value||0})});return L}
 function wa(){const t="SETRUM – "+H.kapasitas+" VA: "+H.jumlahSesi+" sesi, "+H.ditolak.length+" alat ditolak.\n"+H.sesi.map((s,i)=>"Sesi "+(i+1)+": "+s.langkah.map(l=>l.alat.nama).join(" → ")).join("\n")+"\nCoba sendiri: "+location.href.split("#")[0];open("https://wa.me/?text="+encodeURIComponent(t))}
 const TF={450:415,900:1352,1300:1444.7,2200:1444.7,3500:1699.53,4400:1699.53,5500:1699.53},tfi=()=>{$("tf").value=TF[$("cap").value]};$("cap").addEventListener("change",tfi);tfi();
-document.querySelectorAll("[data-g]").forEach(a=>a.addEventListener("click",()=>setTimeout(()=>{tab(a.dataset.g==="g-muat"?"muat":"tagihan");scrollTo(0,0)},150)));
+document.querySelectorAll(".kt[data-g]").forEach(a=>a.addEventListener("click",()=>setTimeout(()=>{tab(a.dataset.g==="g-muat"?"muat":"tagihan");scrollTo(0,0)},150)));
 $("mps").innerHTML=P.map((p,i)=>'<option value="'+i+'">'+esc(p[1])+"</option>").join("");
 $("mgo").onclick=()=>{const L=kumpul(),cap=+$("cap").value,p=P[+$("mps").value],q=Math.max(1,Math.floor(+$("mq").value||1));
 if(!L.length){$("mh").innerHTML='<p class="bad">Centang alat yang sudah kamu punya dulu.</p>';return}
